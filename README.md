@@ -1,2 +1,2 @@
-# Parle.-Turkce
+# Parle-Turkce
 Türkçe ogreniyorum
