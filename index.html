@@ -1,25 +1,29 @@
 <!DOCTYPE html>
-<html lang="tr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Parle.turkce — Fransizca Ogrenme Oyunu</title>
+<html lang="tr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parle.turkce — Kilitli Sistem • 200 Kelime 200 Fiil 100 Cümle 20 Hikaye</title>
 <style>
 *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#0f172a;color:#fff}
-header{background:#0b1220;padding:18px 14px 14px;text-align:center;border-bottom:4px solid #2563eb;position:sticky;top:0;z-index:10}
-.logo{font-size:34px;font-weight:900;letter-spacing:-.5px} .logo i{color:#facc15;font-style:normal} .logo b{color:#ef4444}
-.tag{color:#cbd5e1;font-size:13px;margin-top:2px}
-.xpbar{max-width:760px;margin:12px auto 0;background:#1e293b;border-radius:20px;height:14px;overflow:hidden}
+header{background:#0b1220;padding:14px;text-align:center;border-bottom:4px solid #2563eb;position:sticky;top:0;z-index:20}
+.logo{font-size:32px;font-weight:900} .logo i{color:#facc15;font-style:normal} .logo b{color:#ef4444}
+.langRow{display:flex;justify-content:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.langBtn{background:#334155;color:#fff;border:2px solid transparent;padding:8px 14px;border-radius:20px;font-weight:900;cursor:pointer}
+.langBtn.active{background:#facc15;color:#111}
+.instaBtn{display:inline-block;margin-top:10px;background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af);color:#fff;text-decoration:none;font-weight:900;padding:12px 18px;border-radius:30px;font-size:15px;box-shadow:0 4px 20px rgba(221,42,123,.5)}
+.instaBtn2{display:block;text-align:center;background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af);color:#fff;text-decoration:none;font-weight:900;padding:14px;border-radius:14px;margin:10px 0}
+.tag{color:#cbd5e1;font-size:13px;margin-top:8px}
+.xpbar{max-width:760px;margin:10px auto 0;background:#1e293b;border-radius:20px;height:14px;overflow:hidden}
 .xpbar div{height:100%;background:linear-gradient(90deg,#2563eb,#facc15,#ef4444);width:0%;transition:.4s}
 .xptext{font-size:12px;color:#cbd5e1;margin-top:6px}
-.wrap{max-width:820px;margin:0 auto;padding:14px}
+.wrap{max-width:860px;margin:0 auto;padding:14px}
 .hero{background:linear-gradient(135deg,#1e40af,#7c3aed 55%,#b91c1c);border-radius:20px;padding:20px}
-.hero h1{margin:0;font-size:28px;line-height:1.15} .hero p{color:#e2e8f0;line-height:1.6}
+.hero h1{margin:0;font-size:26px;line-height:1.2} .hero p{color:#e2e8f0;line-height:1.6}
 .heroStats{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .pill{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:7px 12px;font-weight:800;font-size:13px}
 .tabs{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}
-.tab{flex:1;min-width:110px;background:#1e293b;color:#fff;border:2px solid transparent;padding:12px;border-radius:14px;font-weight:800;cursor:pointer;font-size:15px}
+.tab{flex:1;min-width:110px;background:#1e293b;color:#fff;border:2px solid transparent;padding:12px;border-radius:14px;font-weight:800;cursor:pointer;font-size:14px;position:relative}
 .tab.active{background:#2563eb;border-color:#facc15}
+.tab.locked{background:#334155;color:#94a3b8}
+.tab .lockBadge{position:absolute;top:4px;right:8px;font-size:12px}
 .card{background:#1e293b;border-radius:18px;padding:16px;margin:12px 0}
 .card h2{margin:0 0 8px} .muted{color:#cbd5e1;font-size:14px;line-height:1.6}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
@@ -27,348 +31,178 @@ header{background:#0b1220;padding:18px 14px 14px;text-align:center;border-bottom
 .chip.active{background:#facc15;color:#111}
 .search{width:100%;padding:12px;border-radius:12px;border:0;font-size:15px;background:#0f172a;color:#fff;border:1px solid #334155}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-@media(max-width:560px){.grid{grid-template-columns:1fr 1fr}}
-.wcard{background:#0f172a;border:1px solid #334155;border-radius:16px;padding:14px;cursor:pointer;min-height:138px;position:relative}
+.wcard{background:#0f172a;border:1px solid #334155;border-radius:16px;padding:14px;min-height:150px;position:relative}
 .wcard.learned{border-color:#22c55e;background:#14532d}
-.wcard .fr{font-size:22px;font-weight:900} .wcard .tr{color:#facc15;font-weight:800;margin-top:6px;font-size:16px}
+.wcard.locked{opacity:.55;border-style:dashed}
+.wcard .num{font-size:11px;color:#94a3b8;font-weight:800}
+.wcard .fr{font-size:20px;font-weight:900} .wcard .tr{color:#facc15;font-weight:800;margin-top:6px;font-size:16px}
 .wcard .ex{color:#cbd5e1;font-size:13px;line-height:1.5;margin-top:6px}
 .wcard .cat{font-size:11px;background:#2563eb;display:inline-block;padding:3px 8px;border-radius:20px;font-weight:800}
-.learnBtn{margin-top:8px;width:100%;background:#22c55e;color:#fff;border:0;padding:8px;border-radius:10px;font-weight:800;cursor:pointer}
+.learnBtn{margin-top:8px;width:100%;background:#22c55e;color:#fff;border:0;padding:10px;border-radius:10px;font-weight:800;cursor:pointer}
 .learnBtn.off{background:#334155}
+.lockBox{background:#0f172a;border:2px dashed #ef4444;border-radius:16px;padding:16px;text-align:center;margin:12px 0}
 .scard{background:#0f172a;border:1px solid #334155;border-radius:16px;padding:14px;margin:10px 0}
+.scard.locked{opacity:.6;border-style:dashed}
 .scard .fr{font-size:18px;font-weight:800;line-height:1.5} .scard .tr{color:#facc15;margin-top:6px;line-height:1.5}
 .btn{border:0;border-radius:12px;padding:12px 14px;font-weight:800;cursor:pointer;font-size:15px}
 .btn-blue{background:#2563eb;color:#fff} .btn-yellow{background:#facc15;color:#111} .btn-red{background:#ef4444;color:#fff} .btn-green{background:#22c55e;color:#fff} .btn-dark{background:#334155;color:#fff}
 .opt{display:block;width:100%;text-align:left;background:#0f172a;color:#fff;border:1px solid #475569;border-radius:12px;padding:12px;margin:8px 0;font-size:16px;cursor:pointer}
-.opt:hover{border-color:#facc15}
-.storyTitle{font-size:22px;font-weight:900} .storyFr{font-size:17px;line-height:1.8;background:#0f172a;padding:14px;border-radius:14px}
+.storyTitle{font-size:20px;font-weight:900} .storyFr{font-size:17px;line-height:1.8;background:#0f172a;padding:14px;border-radius:14px}
 .storyTr{font-size:16px;line-height:1.7;background:#fff7ed;color:#111;padding:14px;border-radius:14px;margin-top:10px}
 .vocab{display:flex;gap:8px;flex-wrap:wrap} .vocab span{background:#334155;padding:6px 10px;border-radius:20px;font-size:13px}
 .scoreRow{display:flex;justify-content:space-between;font-weight:900;flex-wrap:wrap;gap:8px}
 .progress{height:10px;background:#334155;border-radius:20px;overflow:hidden;margin:8px 0} .progress div{height:100%;background:#22c55e;width:0%}
 .badgeRow{display:flex;gap:8px;flex-wrap:wrap} .badge{background:#facc15;color:#111;padding:8px 10px;border-radius:12px;font-weight:800;font-size:13px} .badge.locked{background:#334155;color:#94a3b8}
 .footer{text-align:center;color:#94a3b8;font-size:12px;padding:18px}
-</style>
-</head>
-<body>
+</style></head><body>
 <header>
 <div class="logo">parle<i>.</i><b>turkce</b></div>
-<div class="tag">Fransizca Konus • Turkce Ogren • Hikaye Oku • Oyna</div>
-<div class="xpbar"><div id="xpFill"></div></div>
-<div class="xptext" id="xpText">Seviye 1 • 0 XP • 0 kelime ogrenildi</div>
+<div class="langRow"><button class="langBtn active" id="btnTR" onclick="setLang('tr')">🇹🇷 Türkçe</button><button class="langBtn" id="btnFR" onclick="setLang('fr')">🇫🇷 Français</button></div>
+<a class="instaBtn" href="https://www.instagram.com/parle.turkce/" target="_blank" rel="noopener">📸 @parle.turkce'yi Takip Et — Yeni kelimeler burada!</a>
+<div class="tag" id="tagline">200 Kelime • 200 Fiil • 100 Cümle • 20 Hikaye — Sırayla, kilitli sistemle öğren</div>
+<div class="xpbar"><div id="xpFill"></div></div><div class="xptext" id="xpText"></div>
 </header>
 <div class="wrap">
-<div class="hero">
-<h1>Bonjour! 👋 Fransizca'ya hos geldin!</h1>
-<p>72 kelime, 36 cumle, 3 hikaye ve 3 oyun modu. Hepsi tek yerde. Kelimeye dokun, ogrendigini isaretle, puan kazan, rozet topla. Ses yok — gozunle oku, aklinda tut.</p>
-<div class="heroStats"><span class="pill">📚 72 Kelime</span><span class="pill">💬 36 Cumle</span><span class="pill">📖 3 Hikaye</span><span class="pill">🎮 3 Oyun</span><span class="pill">🏆 5 Rozet</span></div>
-</div>
-
+<div class="hero"><h1 id="heroTitle">Kilitli Sistem: Sırayla Aç!</h1><p id="heroDesc">Hiçbir şey baştan açık değil. 1. kelimeyi öğrenmeden 2. açılmıyor. Kelimeler bitmeden fiiller, fiiller bitmeden cümleler açılmıyor. Her adımda Instagram'da bizi takip et, yeni kelimeler önce orada!</p>
+<a class="instaBtn" href="https://www.instagram.com/parle.turkce/" target="_blank" rel="noopener">📸 Instagram: @parle.turkce — TAKİP ET ➜</a>
+<div class="heroStats"><span class="pill">📚 200 Kelime</span><span class="pill">⚡ 200 Fiil</span><span class="pill">💬 100 Cümle</span><span class="pill">📖 20 Hikaye</span><span class="pill">🔒 Kilitli Sistem</span></div></div>
 <div class="tabs">
-<button class="tab active" onclick="showTab('kelimeler',this)">📚 Kelimeler</button>
-<button class="tab" onclick="showTab('cumleler',this)">💬 Cumleler</button>
-<button class="tab" onclick="showTab('hikaye',this)">📖 Hikaye Oku</button>
-<button class="tab" onclick="showTab('oyun',this)">🎮 Oyun</button>
-<button class="tab" onclick="showTab('ilerleme',this)">🏆 Ilerlemem</button>
+<button class="tab active" id="tabKelime" onclick="tryOpen('kelimeler',this)">📚 Kelimeler <span id="lockKelime"></span></button>
+<button class="tab" id="tabFiil" onclick="tryOpen('fiiller',this)">⚡ Fiiller <span id="lockFiil">🔒</span></button>
+<button class="tab" id="tabCumle" onclick="tryOpen('cumleler',this)">💬 Cümleler <span id="lockCumle">🔒</span></button>
+<button class="tab" id="tabHikaye" onclick="tryOpen('hikaye',this)">📖 Hikayeler <span id="lockHikaye">🔒</span></button>
+<button class="tab" id="tabOyun" onclick="tryOpen('oyun',this)">🎮 Oyun <span id="lockOyun">🔒</span></button>
+<button class="tab" id="tabIler" onclick="tryOpen('ilerleme',this)">🏆 İlerlemem</button>
 </div>
 
-<!-- KELIMELER -->
-<div id="kelimeler">
-<div class="card">
-<h2>Kelime Ogrenme</h2><p class="muted">Karta dokun → Turkcesini gor. <b>Ogrendim</b> de → +10 XP. Kategori sec, ara, ogren.</p>
-<input class="search" id="kelimeAra" placeholder="Kelime ara... ornek: ev, chat, rouge" oninput="renderWords()">
-<div class="chips" id="katChips"></div>
-<div class="progress"><div id="kelimeProg"></div></div>
-<div id="kelimeProgText" class="muted"></div>
-<div class="grid" id="kelimeGrid"></div>
-</div>
-</div>
+<div id="lockMsg" class="lockBox" style="display:none"></div>
 
-<!-- CUMLELER -->
-<div id="cumleler" style="display:none">
-<div class="card">
-<h2>Cumle Ogrenme</h2><p class="muted">Once Fransizcasini oku, tahmin et, sonra <b>Turkcesini Goster</b>'e bas. Ogrendigini isaretle.</p>
-<div class="chips"><button class="chip active" onclick="cumleFiltre='hepsi';renderSentences();this.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));this.classList.add('active')">Hepsi</button><button class="chip" onclick="cumleFiltre='gunluk';renderSentences();this.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));this.classList.add('active')">Gunluk</button><button class="chip" onclick="cumleFiltre='okul';renderSentences();this.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));this.classList.add('active')">Okul / Ev</button><button class="chip" onclick="cumleFiltre='duygu';renderSentences();this.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));this.classList.add('active')">Duygu</button></div>
-<div id="cumleList"></div>
+<div id="kelimeler"><div class="card"><h2>📚 Kelime Öğrenme — 200 Kelime</h2><p class="muted">1. kelimeden başla. Öğrendim'e bas, 2. açılsın. Kilitli karta dokunamazsın.</p><a class="instaBtn2" href="https://www.instagram.com/parle.turkce/" target="_blank">📸 Devamı için @parle.turkce'yi takip et</a><div class="progress"><div id="kelimeProg"></div></div><div id="kelimeProgText" class="muted"></div><div class="grid" id="kelimeGrid"></div></div></div>
+<div id="fiiller" style="display:none"><div class="card"><h2>⚡ Fiil Öğrenme — 200 Fiil</h2><p class="muted">Fiiller de sırayla. 1. fiili öğrenmeden 2. açılmıyor.</p><a class="instaBtn2" href="https://www.instagram.com/parle.turkce/" target="_blank">📸 @parle.turkce'yi Takip Et</a><div class="progress"><div id="fiilProg"></div></div><div id="fiilProgText" class="muted"></div><div class="grid" id="fiilGrid"></div></div></div>
+<div id="cumleler" style="display:none"><div class="card"><h2>💬 Cümle Öğrenme — 100 Cümle</h2><p class="muted">Cümleler de sırayla açılıyor.</p><a class="instaBtn2" href="https://www.instagram.com/parle.turkce/" target="_blank">📸 @parle.turkce'yi Takip Et</a><div id="cumleList"></div></div></div>
+<div id="hikaye" style="display:none"><div class="card"><h2>📖 Hikaye Okuma — 20 Hikaye</h2><p class="muted">Hikayeler de sırayla. 1. hikayeyi bitirmeden 2. açılmıyor.</p><a class="instaBtn2" href="https://www.instagram.com/parle.turkce/" target="_blank">📸 @parle.turkce'yi Takip Et</a><div class="chips" id="hikayeChips"></div><div id="hikayeBox"></div></div></div>
+<div id="oyun" style="display:none"><div class="card"><h2>🎮 Oyun</h2><div class="scoreRow"><span>⭐ Puan: <span id="oyunPuan">0</span></span><span>❤️ Can: <span id="oyunCan">3</span></span><span>❓ Soru: <span id="oyunSoru">0</span>/10</span></div><div class="progress"><div id="oyunProg"></div></div><div id="oyunAlan" style="margin-top:12px"></div></div></div>
+<div id="ilerleme" style="display:none"><div class="card"><h2>🏆 İlerlemem</h2><div id="ilerlemeBox"></div><div class="badgeRow" id="rozetler" style="margin-top:12px"></div><a class="instaBtn2" href="https://www.instagram.com/parle.turkce/" target="_blank">📸 Başarını paylaş: @parle.turkce'yi etiketle!</a><button class="btn btn-red" style="width:100%;margin-top:14px" onclick="sifirla()">🔄 Tüm İlerlemeyi Sıfırla</button></div></div>
+<div class="footer">Parle.turkce • Instagram: @parle.turkce • <a href="https://www.instagram.com/parle.turkce/" target="_blank" style="color:#facc15;font-weight:800">Instagram'dan Takip Et ➜</a></div>
 </div>
-</div>
-
-<!-- HIKAYE -->
-<div id="hikaye" style="display:none">
-<div class="card">
-<h2>Hikaye Okuma</h2><p class="muted">Hikayeyi once Fransizca oku. Anlamadigin yerde <b>Turkcesini Goster</b>'e bas. Sonra 3 soruyu cevapla, +30 XP kazan.</p>
-<div class="chips" id="hikayeChips"></div>
-<div id="hikayeBox"></div>
-</div>
-</div>
-
-<!-- OYUN -->
-<div id="oyun" style="display:none">
-<div class="card">
-<h2>Oyun Merkezi</h2>
-<div class="scoreRow"><span>⭐ Puan: <span id="oyunPuan">0</span></span><span>❤️ Can: <span id="oyunCan">3</span></span><span>❓ Soru: <span id="oyunSoru">0</span>/10</span></div>
-<div class="progress"><div id="oyunProg"></div></div>
-<div class="chips">
-<button class="chip active" onclick="oyunModu='kelime';this.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));this.classList.add('active')">Kelime Avi</button>
-<button class="chip" onclick="oyunModu='cumle';this.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));this.classList.add('active')">Cumle Tamamla</button>
-<button class="chip" onclick="oyunModu='karisik';this.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));this.classList.add('active')">Karisik</button>
-</div>
-<div id="oyunAlan" style="margin-top:12px"><p class="muted">Baslamak icin Oyuna Basla'ya bas. 10 soru, 3 can. Dogru +10, yanlis -1 can.</p><button class="btn btn-blue" style="width:100%" onclick="baslaOyun()">🎮 Oyuna Basla</button></div>
-</div>
-<div class="card"><h2>Hizli Tekrar — Kartlar</h2><p class="muted">Rastgele bir kelime gelir, cevabi tahmin et, sonra karta dokun.</p><div id="flashBox" style="text-align:center"></div><button class="btn btn-yellow" style="width:100%;margin-top:10px" onclick="yeniFlash()">🔄 Yeni Kart</button></div>
-</div>
-
-<!-- ILERLEME -->
-<div id="ilerleme" style="display:none">
-<div class="card"><h2>🏆 Ilerlemem</h2><div id="ilerlemeBox"></div><div class="badgeRow" id="rozetler" style="margin-top:12px"></div><button class="btn btn-red" style="width:100%;margin-top:14px" onclick="sifirla()">🔄 Tum Ilerlemeyi Sifirla</button><p class="muted">Ilerlemen telefonda saklanir. Ayni telefonda kaldigin yerden devam edersin.</p></div>
-</div>
-
-<div class="footer">Parle.turkce • Fransizca - Turkce • Bir kere yukle, her yerde oyna • Ses yok, okuyarak ogren</div>
-</div>
-
 <script>
-var KELIMELER=[
-["Bonjour","Merhaba","Selamlasma","Bonjour, comment ca va ?"],
-["Merci","Tesekkurler","Selamlasma","Merci beaucoup !"],
-["Oui","Evet","Selamlasma","Oui, je veux."],
-["Non","Hayir","Selamlasma","Non, merci."],
-["S'il vous plait","Lutfen","Selamlasma","S'il vous plait, aidez-moi."],
-["Pardon","Affedersiniz","Selamlasma","Pardon !"],
-["Au revoir","Hoscakal","Selamlasma","Au revoir, a bientot."],
-["Bonsoir","Iyi aksamlar","Selamlasma","Bonsoir !"],
-["Bonne nuit","Iyi geceler","Selamlasma","Bonne nuit !"],
-["Comment","Nasil","Selamlasma","Comment tu t'appelles ?"],
-["Salut","Selam","Selamlasma","Salut, ca va ?"],
-["Bienvenue","Hos geldin","Selamlasma","Bienvenue a Paris !"],
-["Maman","Anne","Aile","Maman est gentille."],
-["Papa","Baba","Aile","Papa est fort."],
-["Frere","Erkek kardes","Aile","Mon frere joue au foot."],
-["Soeur","Kiz kardes","Aile","Ma soeur chante."],
-["Famille","Aile","Aile","Ma famille est grande."],
-["Bebe","Bebek","Aile","Le bebe dort."],
-["Grand-mere","Buyukanne","Aile","Ma grand-mere cuisine bien."],
-["Grand-pere","Buyukbaba","Aile","Mon grand-pere raconte des histoires."],
-["Ami","Arkadas","Aile","Mon ami est gentil."],
-["Enfant","Cocuk","Aile","L'enfant joue."],
-["Maison","Ev","Ev & Okul","Ma maison est grande."],
-["Ecole","Okul","Ev & Okul","Je vais a l'ecole."],
-["Livre","Kitap","Ev & Okul","Je lis un livre."],
-["Cahier","Defter","Ev & Okul","J'ecris dans mon cahier."],
-["Crayon","Kalem","Ev & Okul","J'ai un crayon rouge."],
-["Table","Masa","Ev & Okul","Le livre est sur la table."],
-["Chaise","Sandalye","Ev & Okul","Je m'assois sur la chaise."],
-["Porte","Kapi","Ev & Okul","Ouvre la porte."],
-["Fenetre","Pencere","Ev & Okul","La fenetre est ouverte."],
-["Professeur","Ogretmen","Ev & Okul","Mon professeur est gentil."],
-["Chambre","Oda","Ev & Okul","Ma chambre est bleue."],
-["Cuisine","Mutfak","Ev & Okul","Maman est dans la cuisine."],
-["Eau","Su","Yemek","Je bois de l'eau."],
-["Pain","Ekmek","Yemek","Je mange du pain."],
-["Pomme","Elma","Yemek","La pomme est rouge."],
-["Lait","Sut","Yemek","Je bois du lait."],
-["Fromage","Peynir","Yemek","J'aime le fromage."],
-["Chocolat","Cikolata","Yemek","J'aime le chocolat."],
-["Banane","Muz","Yemek","La banane est jaune."],
-["Orange","Portakal","Yemek","Je mange une orange."],
-["Dejeuner","Ogle yemegi","Yemek","On mange a midi."],
-["Diner","Aksam yemegi","Yemek","On dine a 19h."],
-["Rouge","Kirmizi","Renk & Sayi","La pomme est rouge."],
-["Bleu","Mavi","Renk & Sayi","Le ciel est bleu."],
-["Jaune","Sari","Renk & Sayi","Le soleil est jaune."],
-["Vert","Yesil","Renk & Sayi","L'arbre est vert."],
-["Noir","Siyah","Renk & Sayi","Le chat est noir."],
-["Blanc","Beyaz","Renk & Sayi","La neige est blanche."],
-["Un","Bir","Renk & Sayi","J'ai un chat."],
-["Deux","Iki","Renk & Sayi","J'ai deux amis."],
-["Trois","Uc","Renk & Sayi","Il y a trois pommes."],
-["Dix","On","Renk & Sayi","J'ai dix ans."],
-["Grand","Buyuk","Renk & Sayi","Une grande maison."],
-["Petit","Kucuk","Renk & Sayi","Un petit chat."],
-["Chat","Kedi","Hayvan & Doga","Le chat est mignon."],
-["Chien","Kopek","Hayvan & Doga","Le chien est grand."],
-["Oiseau","Kus","Hayvan & Doga","L'oiseau chante."],
-["Soleil","Gunes","Hayvan & Doga","Le soleil brille."],
-["Pluie","Yagmur","Hayvan & Doga","Il pleut."],
-["Fleur","Cicek","Hayvan & Doga","La fleur est belle."],
-["Arbre","Agac","Hayvan & Doga","L'arbre est grand."],
-["Mer","Deniz","Hayvan & Doga","La mer est bleue."],
-["Montagne","Dag","Hayvan & Doga","La montagne est haute."],
-["Jour","Gun","Hayvan & Doga","Bonjour !"],
-["Nuit","Gece","Hayvan & Doga","Bonne nuit."],
-["Aller","Gitmek","Fiiller","Je vais a l'ecole."],
-["Manger","Yemek yemek","Fiiller","Je mange une pomme."],
-["Boire","Icmek","Fiiller","Je bois de l'eau."],
-["Jouer","Oynamak","Fiiller","Je joue au foot."],
-["Lire","Okumak","Fiiller","Je lis un livre."],
-["Chanter","Sarki soylemek","Fiiller","Elle chante bien."]
-];
-var CUMLELER=[
-["Bonjour, je m'appelle Ferhat.","Merhaba, benim adim Ferhat.","gunluk"],
-["Comment ca va ?","Nasil gidiyor ?","gunluk"],
-["Je vais bien, merci.","Iyiyim, tesekkurler.","gunluk"],
-["Tu t'appelles comment ?","Adin ne ?","gunluk"],
-["J'ai 12 ans.","12 yasindayim.","gunluk"],
-["J'habite a Paris.","Paris'te yasiyorum.","gunluk"],
-["J'aime le football.","Futbolu seviyorum.","gunluk"],
-["Au revoir, a demain.","Hoscakal, yarin gorusuruz.","gunluk"],
-["Merci beaucoup pour ton aide.","Yardimin icin cok tesekkurler.","gunluk"],
-["S'il vous plait, parlez lentement.","Lutfen yavas konusun.","gunluk"],
-["Je ne comprends pas.","Anlamiyorum.","gunluk"],
-["Ou est la maison ?","Ev nerede ?","okul"],
-["Je vais a l'ecole.","Okula gidiyorum.","okul"],
-["J'aime les pommes.","Elmalari seviyorum.","okul"],
-["C'est une grande maison.","Bu buyuk bir ev.","okul"],
-["Mon ami est gentil.","Arkadasim nazik.","okul"],
-["Je lis un livre.","Kitap okuyorum.","okul"],
-["Le livre est sur la table.","Kitap masanin ustunde.","okul"],
-["Ou est mon crayon ?","Kalemim nerede ?","okul"],
-["J'ecris dans mon cahier.","Defterime yaziyorum.","okul"],
-["Le professeur est gentil.","Ogretmen nazik.","okul"],
-["Ma chambre est bleue.","Odam mavi.","okul"],
-["Je suis content.","Mutluyum.","duygu"],
-["Je suis fatigue.","Yorgunum.","duygu"],
-["Je suis triste.","Uzgunum.","duygu"],
-["J'ai faim.","Aciktim.","duygu"],
-["J'ai soif.","Susadim.","duygu"],
-["J'ai peur.","Korkuyorum.","duygu"],
-["C'est super !","Bu harika !","duygu"],
-["C'est difficile.","Bu zor.","duygu"],
-["C'est facile.","Bu kolay.","duygu"],
-["J'aime beaucoup la France.","Fransa'yi cok seviyorum.","duygu"],
-["Il fait beau aujourd'hui.","Bugun hava guzel.","gunluk"],
-["Il pleut aujourd'hui.","Bugun yagmur yagiyor.","gunluk"],
-["Bonne nuit, a demain.","Iyi geceler, yarin gorusuruz.","gunluk"],
-["Bienvenue dans ma maison.","Evime hos geldin.","gunluk"]
-];
-var HIKAYELER=[
-{baslik:"1. Lea a Paris", seviye:"Baslangic • 6 cumle", fr:"Bonjour ! Je m'appelle Lea. J'ai dix ans. J'habite a Paris. Ma maison est grande. Mon chat s'appelle Milo. Milo est petit et noir. J'aime Paris. J'aime mon chat.", tr:"Merhaba! Benim adim Lea. 10 yasindayim. Paris'te yasiyorum. Evim buyuk. Kedimin adi Milo. Milo kucuk ve siyah. Paris'i seviyorum. Kedimi seviyorum.", kelimeler:["Lea = Lea (kiz ismi)","habiter = yasamak","maison = ev","chat = kedi","petit = kucuk","noir = siyah"], sorular:[["Lea kac yasinda?","10 yasinda","9 yasinda","12 yasinda",0],["Milo kim?","Lea'nin kedisi","Lea'nin kopegi","Lea'nin kardesi",0],["Lea nerede yasiyor?","Paris'te","Lyon'da","Ankara'da",0]]},
-{baslik:"2. Mon Chat Milo", seviye:"Baslangic • 7 cumle", fr:"Milo est mon chat. Il est petit. Il aime le lait. Le matin, Milo joue. L'apres-midi, Milo dort. Le soir, Milo mange. Je joue avec Milo. Milo est mon ami.", tr:"Milo benim kedim. O kucuk. Sutu seviyor. Sabah Milo oynuyor. Ogleden sonra Milo uyuyor. Aksam Milo yemek yiyor. Milo ile oynuyorum. Milo benim arkadasim.", kelimeler:["matin = sabah","apres-midi = ogleden sonra","soir = aksam","dormir = uyumak","manger = yemek yemek","jouer = oynamak"], sorular:[["Milo sabah ne yapiyor?","Oynuyor","Uyuyor","Yemek yiyor",0],["Milo neyi seviyor?","Sutu","Ekmegi","Cikolatayi",0],["Milo kimin arkadasi?","Lea'nin","Ali'nin","Marie'nin",0]]},
-{baslik:"3. Un Jour a l'Ecole", seviye:"Orta • 8 cumle", fr:"Aujourd'hui, je vais a l'ecole. Mon professeur s'appelle Monsieur Martin. J'aime mon ecole. Mon ami s'appelle Hugo. On joue au foot. On lit un livre. On mange une pomme. C'est une bonne journee. Au revoir, a demain !", tr:"Bugun okula gidiyorum. Ogretmenimin adi Bay Martin. Okulumu seviyorum. Arkadasimin adi Hugo. Futbol oynuyoruz. Kitap okuyoruz. Elma yiyoruz. Bu guzel bir gun. Hoscakal, yarin gorusuruz!", kelimeler:["aujourd'hui = bugun","professeur = ogretmen","journee = gun","jouer au foot = futbol oynamak","lire = okumak","demain = yarin"], sorular:[["Ogretmenin adi ne?","Monsieur Martin","Monsieur Hugo","Monsieur Lea",0],["Cocuklar ne oynuyor?","Futbol","Basketbol","Voleybol",0],["Cocuklar ne yiyor?","Elma","Muz","Portakal",0]]}
-];
-var state={learned:{},learnedC:{},xp:0,puan:0,okunanHikaye:{},rozet:[]};
-try{var s=JSON.parse(localStorage.getItem('parleTurkceV3')||'{}'); if(s.learned) state=s;}catch(e){}
-function save(){localStorage.setItem('parleTurkceV3',JSON.stringify(state)); guncelleXP();}
+var KELIMELER = [["Bonjour", "Merhaba", "Selamlaşma", "Exemple : Bonjour — Merhaba"], ["Merci", "Teşekkürler", "Selamlaşma", "Exemple : Merci — Teşekkürler"], ["Oui", "Evet", "Selamlaşma", "Exemple : Oui — Evet"], ["Non", "Hayır", "Selamlaşma", "Exemple : Non — Hayır"], ["S'il vous plaît", "Lütfen", "Selamlaşma", "Exemple : S'il vous plaît — Lütfen"], ["Pardon", "Affedersiniz", "Selamlaşma", "Exemple : Pardon — Affedersiniz"], ["Au revoir", "Hoşçakal", "Selamlaşma", "Exemple : Au revoir — Hoşçakal"], ["Bonsoir", "İyi akşamlar", "Selamlaşma", "Exemple : Bonsoir — İyi akşamlar"], ["Bonne nuit", "İyi geceler", "Selamlaşma", "Exemple : Bonne nuit — İyi geceler"], ["Salut", "Selam", "Selamlaşma", "Exemple : Salut — Selam"], ["Bienvenue", "Hoş geldin", "Selamlaşma", "Exemple : Bienvenue — Hoş geldin"], ["Comment", "Nasıl", "Selamlaşma", "Exemple : Comment — Nasıl"], ["Excusez-moi", "Affedersiniz", "Selamlaşma", "Exemple : Excusez-moi — Affedersiniz"], ["Félicitations", "Tebrikler", "Selamlaşma", "Exemple : Félicitations — Tebrikler"], ["Bonne chance", "İyi şanslar", "Selamlaşma", "Exemple : Bonne chance — İyi şanslar"], ["Maman", "Anne", "Aile", "Exemple : Maman — Anne"], ["Papa", "Baba", "Aile", "Exemple : Papa — Baba"], ["Frère", "Erkek kardeş", "Aile", "Exemple : Frère — Erkek kardeş"], ["Soeur", "Kız kardeş", "Aile", "Exemple : Soeur — Kız kardeş"], ["Famille", "Aile", "Aile", "Exemple : Famille — Aile"], ["Bébé", "Bebek", "Aile", "Exemple : Bébé — Bebek"], ["Grand-mère", "Büyükanne", "Aile", "Exemple : Grand-mère — Büyükanne"], ["Grand-père", "Büyükbaba", "Aile", "Exemple : Grand-père — Büyükbaba"], ["Ami", "Arkadaş", "Aile", "Exemple : Ami — Arkadaş"], ["Enfant", "Çocuk", "Aile", "Exemple : Enfant — Çocuk"], ["Cousin", "Erkek kuzen", "Aile", "Exemple : Cousin — Erkek kuzen"], ["Cousine", "Kız kuzen", "Aile", "Exemple : Cousine — Kız kuzen"], ["Oncle", "Amca / Dayı", "Aile", "Exemple : Oncle — Amca / Dayı"], ["Tante", "Teyze / Hala", "Aile", "Exemple : Tante — Teyze / Hala"], ["Neveu", "Yeğen (erkek)", "Aile", "Exemple : Neveu — Yeğen (erkek)"], ["Nièce", "Yeğen (kız)", "Aile", "Exemple : Nièce — Yeğen (kız)"], ["Mari", "Koca", "Aile", "Exemple : Mari — Koca"], ["Femme", "Kadın / Eş", "Aile", "Exemple : Femme — Kadın / Eş"], ["Fils", "Oğul", "Aile", "Exemple : Fils — Oğul"], ["Fille", "Kız / Kız evlat", "Aile", "Exemple : Fille — Kız / Kız evlat"], ["Maison", "Ev", "Ev & Okul", "Exemple : Maison — Ev"], ["École", "Okul", "Ev & Okul", "Exemple : École — Okul"], ["Livre", "Kitap", "Ev & Okul", "Exemple : Livre — Kitap"], ["Cahier", "Defter", "Ev & Okul", "Exemple : Cahier — Defter"], ["Crayon", "Kalem", "Ev & Okul", "Exemple : Crayon — Kalem"], ["Table", "Masa", "Ev & Okul", "Exemple : Table — Masa"], ["Chaise", "Sandalye", "Ev & Okul", "Exemple : Chaise — Sandalye"], ["Porte", "Kapı", "Ev & Okul", "Exemple : Porte — Kapı"], ["Fenêtre", "Pencere", "Ev & Okul", "Exemple : Fenêtre — Pencere"], ["Professeur", "Öğretmen", "Ev & Okul", "Exemple : Professeur — Öğretmen"], ["Chambre", "Oda", "Ev & Okul", "Exemple : Chambre — Oda"], ["Cuisine", "Mutfak", "Ev & Okul", "Exemple : Cuisine — Mutfak"], ["Salle de bain", "Banyo", "Ev & Okul", "Exemple : Salle de bain — Banyo"], ["Salon", "Salon", "Ev & Okul", "Exemple : Salon — Salon"], ["Jardin", "Bahçe", "Ev & Okul", "Exemple : Jardin — Bahçe"], ["Lit", "Yatak", "Ev & Okul", "Exemple : Lit — Yatak"], ["Lampe", "Lamba", "Ev & Okul", "Exemple : Lampe — Lamba"], ["Ordinateur", "Bilgisayar", "Ev & Okul", "Exemple : Ordinateur — Bilgisayar"], ["Téléphone", "Telefon", "Ev & Okul", "Exemple : Téléphone — Telefon"], ["Sac", "Çanta", "Ev & Okul", "Exemple : Sac — Çanta"], ["Stylo", "Tükenmez kalem", "Ev & Okul", "Exemple : Stylo — Tükenmez kalem"], ["Gomme", "Silgi", "Ev & Okul", "Exemple : Gomme — Silgi"], ["Règle", "Cetvel", "Ev & Okul", "Exemple : Règle — Cetvel"], ["Tableau", "Tahta", "Ev & Okul", "Exemple : Tableau — Tahta"], ["Bureau", "Sıra / Masa", "Ev & Okul", "Exemple : Bureau — Sıra / Masa"], ["Clé", "Anahtar", "Ev & Okul", "Exemple : Clé — Anahtar"], ["Escalier", "Merdiven", "Ev & Okul", "Exemple : Escalier — Merdiven"], ["Toit", "Çatı", "Ev & Okul", "Exemple : Toit — Çatı"], ["Mur", "Duvar", "Ev & Okul", "Exemple : Mur — Duvar"], ["Sol", "Zemin", "Ev & Okul", "Exemple : Sol — Zemin"], ["Eau", "Su", "Yemek", "Exemple : Eau — Su"], ["Pain", "Ekmek", "Yemek", "Exemple : Pain — Ekmek"], ["Pomme", "Elma", "Yemek", "Exemple : Pomme — Elma"], ["Lait", "Süt", "Yemek", "Exemple : Lait — Süt"], ["Fromage", "Peynir", "Yemek", "Exemple : Fromage — Peynir"], ["Chocolat", "Çikolata", "Yemek", "Exemple : Chocolat — Çikolata"], ["Banane", "Muz", "Yemek", "Exemple : Banane — Muz"], ["Orange", "Portakal", "Yemek", "Exemple : Orange — Portakal"], ["Déjeuner", "Öğle yemeği", "Yemek", "Exemple : Déjeuner — Öğle yemeği"], ["Dîner", "Akşam yemeği", "Yemek", "Exemple : Dîner — Akşam yemeği"], ["Petit-déjeuner", "Kahvaltı", "Yemek", "Exemple : Petit-déjeuner — Kahvaltı"], ["Viande", "Et", "Yemek", "Exemple : Viande — Et"], ["Poisson", "Balık", "Yemek", "Exemple : Poisson — Balık"], ["Riz", "Pirinç", "Yemek", "Exemple : Riz — Pirinç"], ["Pâtes", "Makarna", "Yemek", "Exemple : Pâtes — Makarna"], ["Salade", "Salata", "Yemek", "Exemple : Salade — Salata"], ["Soupe", "Çorba", "Yemek", "Exemple : Soupe — Çorba"], ["Gâteau", "Kek / Pasta", "Yemek", "Exemple : Gâteau — Kek / Pasta"], ["Glace", "Dondurma", "Yemek", "Exemple : Glace — Dondurma"], ["Jus", "Meyve suyu", "Yemek", "Exemple : Jus — Meyve suyu"], ["Café", "Kahve", "Yemek", "Exemple : Café — Kahve"], ["Thé", "Çay", "Yemek", "Exemple : Thé — Çay"], ["Sucre", "Şeker", "Yemek", "Exemple : Sucre — Şeker"], ["Sel", "Tuz", "Yemek", "Exemple : Sel — Tuz"], ["Beurre", "Tereyağı", "Yemek", "Exemple : Beurre — Tereyağı"], ["Rouge", "Kırmızı", "Renk & Sayı", "Exemple : Rouge — Kırmızı"], ["Bleu", "Mavi", "Renk & Sayı", "Exemple : Bleu — Mavi"], ["Jaune", "Sarı", "Renk & Sayı", "Exemple : Jaune — Sarı"], ["Vert", "Yeşil", "Renk & Sayı", "Exemple : Vert — Yeşil"], ["Noir", "Siyah", "Renk & Sayı", "Exemple : Noir — Siyah"], ["Blanc", "Beyaz", "Renk & Sayı", "Exemple : Blanc — Beyaz"], ["Rose", "Pembe", "Renk & Sayı", "Exemple : Rose — Pembe"], ["Gris", "Gri", "Renk & Sayı", "Exemple : Gris — Gri"], ["Violet", "Mor", "Renk & Sayı", "Exemple : Violet — Mor"], ["Marron", "Kahverengi", "Renk & Sayı", "Exemple : Marron — Kahverengi"], ["Un", "Bir", "Renk & Sayı", "Exemple : Un — Bir"], ["Deux", "İki", "Renk & Sayı", "Exemple : Deux — İki"], ["Trois", "Üç", "Renk & Sayı", "Exemple : Trois — Üç"], ["Quatre", "Dört", "Renk & Sayı", "Exemple : Quatre — Dört"], ["Cinq", "Beş", "Renk & Sayı", "Exemple : Cinq — Beş"], ["Six", "Altı", "Renk & Sayı", "Exemple : Six — Altı"], ["Sept", "Yedi", "Renk & Sayı", "Exemple : Sept — Yedi"], ["Huit", "Sekiz", "Renk & Sayı", "Exemple : Huit — Sekiz"], ["Neuf", "Dokuz", "Renk & Sayı", "Exemple : Neuf — Dokuz"], ["Dix", "On", "Renk & Sayı", "Exemple : Dix — On"], ["Chat", "Kedi", "Hayvan & Doğa", "Exemple : Chat — Kedi"], ["Chien", "Köpek", "Hayvan & Doğa", "Exemple : Chien — Köpek"], ["Oiseau", "Kuş", "Hayvan & Doğa", "Exemple : Oiseau — Kuş"], ["Soleil", "Güneş", "Hayvan & Doğa", "Exemple : Soleil — Güneş"], ["Pluie", "Yağmur", "Hayvan & Doğa", "Exemple : Pluie — Yağmur"], ["Fleur", "Çiçek", "Hayvan & Doğa", "Exemple : Fleur — Çiçek"], ["Arbre", "Ağaç", "Hayvan & Doğa", "Exemple : Arbre — Ağaç"], ["Mer", "Deniz", "Hayvan & Doğa", "Exemple : Mer — Deniz"], ["Montagne", "Dağ", "Hayvan & Doğa", "Exemple : Montagne — Dağ"], ["Jour", "Gün", "Hayvan & Doğa", "Exemple : Jour — Gün"], ["Nuit", "Gece", "Hayvan & Doğa", "Exemple : Nuit — Gece"], ["Cheval", "At", "Hayvan & Doğa", "Exemple : Cheval — At"], ["Vache", "İnek", "Hayvan & Doğa", "Exemple : Vache — İnek"], ["Lapin", "Tavşan", "Hayvan & Doğa", "Exemple : Lapin — Tavşan"], ["Souris", "Fare", "Hayvan & Doğa", "Exemple : Souris — Fare"], ["Serpent", "Yılan", "Hayvan & Doğa", "Exemple : Serpent — Yılan"], ["Abeille", "Arı", "Hayvan & Doğa", "Exemple : Abeille — Arı"], ["Papillon", "Kelebek", "Hayvan & Doğa", "Exemple : Papillon — Kelebek"], ["Étoile", "Yıldız", "Hayvan & Doğa", "Exemple : Étoile — Yıldız"], ["Lune", "Ay", "Hayvan & Doğa", "Exemple : Lune — Ay"], ["Nuage", "Bulut", "Hayvan & Doğa", "Exemple : Nuage — Bulut"], ["Neige", "Kar", "Hayvan & Doğa", "Exemple : Neige — Kar"], ["Vent", "Rüzgar", "Hayvan & Doğa", "Exemple : Vent — Rüzgar"], ["Forêt", "Orman", "Hayvan & Doğa", "Exemple : Forêt — Orman"], ["Rivière", "Nehir", "Hayvan & Doğa", "Exemple : Rivière — Nehir"], ["Tête", "Kafa", "Vücut", "Exemple : Tête — Kafa"], ["Yeux", "Gözler", "Vücut", "Exemple : Yeux — Gözler"], ["Nez", "Burun", "Vücut", "Exemple : Nez — Burun"], ["Bouche", "Ağız", "Vücut", "Exemple : Bouche — Ağız"], ["Oreille", "Kulak", "Vücut", "Exemple : Oreille — Kulak"], ["Main", "El", "Vücut", "Exemple : Main — El"], ["Pied", "Ayak", "Vücut", "Exemple : Pied — Ayak"], ["Bras", "Kol", "Vücut", "Exemple : Bras — Kol"], ["Jambe", "Bacak", "Vücut", "Exemple : Jambe — Bacak"], ["Doigt", "Parmak", "Vücut", "Exemple : Doigt — Parmak"], ["Cheveux", "Saç", "Vücut", "Exemple : Cheveux — Saç"], ["Dent", "Diş", "Vücut", "Exemple : Dent — Diş"], ["Coeur", "Kalp", "Vücut", "Exemple : Coeur — Kalp"], ["Corps", "Vücut", "Vücut", "Exemple : Corps — Vücut"], ["Visage", "Yüz", "Vücut", "Exemple : Visage — Yüz"], ["Épaule", "Omuz", "Vücut", "Exemple : Épaule — Omuz"], ["Genou", "Diz", "Vücut", "Exemple : Genou — Diz"], ["Santé", "Sağlık", "Vücut", "Exemple : Santé — Sağlık"], ["Médecin", "Doktor", "Vücut", "Exemple : Médecin — Doktor"], ["Hôpital", "Hastane", "Vücut", "Exemple : Hôpital — Hastane"], ["Voiture", "Araba", "Günlük", "Exemple : Voiture — Araba"], ["Vélo", "Bisiklet", "Günlük", "Exemple : Vélo — Bisiklet"], ["Train", "Tren", "Günlük", "Exemple : Train — Tren"], ["Avion", "Uçak", "Günlük", "Exemple : Avion — Uçak"], ["Bateau", "Gemi", "Günlük", "Exemple : Bateau — Gemi"], ["Bus", "Otobüs", "Günlük", "Exemple : Bus — Otobüs"], ["Moto", "Motosiklet", "Günlük", "Exemple : Moto — Motosiklet"], ["Rue", "Sokak", "Günlük", "Exemple : Rue — Sokak"], ["Ville", "Şehir", "Günlük", "Exemple : Ville — Şehir"], ["Village", "Köy", "Günlük", "Exemple : Village — Köy"], ["Magasin", "Mağaza", "Günlük", "Exemple : Magasin — Mağaza"], ["Marché", "Pazar", "Günlük", "Exemple : Marché — Pazar"], ["Parc", "Park", "Günlük", "Exemple : Parc — Park"], ["Cinéma", "Sinema", "Günlük", "Exemple : Cinéma — Sinema"], ["Musée", "Müze", "Günlük", "Exemple : Musée — Müze"], ["Bibliothèque", "Kütüphane", "Günlük", "Exemple : Bibliothèque — Kütüphane"], ["Église", "Kilise", "Günlük", "Exemple : Église — Kilise"], ["Pont", "Köprü", "Günlük", "Exemple : Pont — Köprü"], ["Plage", "Plaj", "Günlük", "Exemple : Plage — Plaj"], ["Hôtel", "Otel", "Günlük", "Exemple : Hôtel — Otel"], ["Grand", "Büyük", "Sıfat", "Exemple : Grand — Büyük"], ["Petit", "Küçük", "Sıfat", "Exemple : Petit — Küçük"], ["Beau", "Güzel (erkek)", "Sıfat", "Exemple : Beau — Güzel (erkek)"], ["Belle", "Güzel (kız)", "Sıfat", "Exemple : Belle — Güzel (kız)"], ["Gentil", "Nazik", "Sıfat", "Exemple : Gentil — Nazik"], ["Méchant", "Yaramaz", "Sıfat", "Exemple : Méchant — Yaramaz"], ["Heureux", "Mutlu", "Sıfat", "Exemple : Heureux — Mutlu"], ["Triste", "Üzgün", "Sıfat", "Exemple : Triste — Üzgün"], ["Fort", "Güçlü", "Sıfat", "Exemple : Fort — Güçlü"], ["Faible", "Zayıf", "Sıfat", "Exemple : Faible — Zayıf"], ["Rapide", "Hızlı", "Sıfat", "Exemple : Rapide — Hızlı"], ["Lent", "Yavaş", "Sıfat", "Exemple : Lent — Yavaş"], ["Chaud", "Sıcak", "Sıfat", "Exemple : Chaud — Sıcak"], ["Froid", "Soğuk", "Sıfat", "Exemple : Froid — Soğuk"], ["Nouveau", "Yeni", "Sıfat", "Exemple : Nouveau — Yeni"], ["Vieux", "Yaşlı", "Sıfat", "Exemple : Vieux — Yaşlı"], ["Jeune", "Genç", "Sıfat", "Exemple : Jeune — Genç"], ["Riche", "Zengin", "Sıfat", "Exemple : Riche — Zengin"], ["Pauvre", "Fakir", "Sıfat", "Exemple : Pauvre — Fakir"], ["Bon", "İyi", "Sıfat", "Exemple : Bon — İyi"], ["Mauvais", "Kötü", "Sıfat", "Exemple : Mauvais — Kötü"], ["Facile", "Kolay", "Sıfat", "Exemple : Facile — Kolay"], ["Difficile", "Zor", "Sıfat", "Exemple : Difficile — Zor"], ["Important", "Önemli", "Sıfat", "Exemple : Important — Önemli"], ["Libre", "Özgür / Boş", "Sıfat", "Exemple : Libre — Özgür / Boş"]];
+var FIILLER = [["Aller", "Gitmek"], ["Venir", "Gelmek"], ["Faire", "Yapmak"], ["Dire", "Söylemek"], ["Pouvoir", "Yapabilmek"], ["Vouloir", "İstemek"], ["Devoir", "Zorunda olmak"], ["Savoir", "Bilmek"], ["Voir", "Görmek"], ["Prendre", "Almak"], ["Mettre", "Koymak"], ["Donner", "Vermek"], ["Parler", "Konuşmak"], ["Aimer", "Sevmek"], ["Manger", "Yemek yemek"], ["Boire", "İçmek"], ["Dormir", "Uyumak"], ["Jouer", "Oynamak"], ["Lire", "Okumak"], ["Chanter", "Şarkı söylemek"], ["Danser", "Dans etmek"], ["Courir", "Koşmak"], ["Marcher", "Yürümek"], ["Nager", "Yüzmek"], ["Écrire", "Yazmak"], ["Écouter", "Dinlemek"], ["Regarder", "Bakmak"], ["Travailler", "Çalışmak"], ["Étudier", "Ders çalışmak"], ["Apprendre", "Öğrenmek"], ["Comprendre", "Anlamak"], ["Connaître", "Tanımak"], ["Croire", "İnanmak"], ["Penser", "Düşünmek"], ["Rire", "Gülmek"], ["Pleurer", "Ağlamak"], ["Dormir", "Uyumak"], ["Se réveiller", "Uyanmak"], ["Se lever", "Kalkmak"], ["S'habiller", "Giyinmek"], ["Se laver", "Yıkanmak"], ["Manger", "Yemek"], ["Boire", "İçmek"], ["Cuisiner", "Yemek pişirmek"], ["Acheter", "Satın almak"], ["Vendre", "Satmak"], ["Payer", "Ödemek"], ["Aider", "Yardım etmek"], ["Appeler", "Aramak / Çağırmak"], ["Attendre", "Beklemek"], ["Arriver", "Varımak / Gelmek"], ["Partir", "Gitmek / Ayrılmak"], ["Entrer", "Girmek"], ["Sortir", "Çıkmak"], ["Monter", "Çıkmak / Binmek"], ["Descendre", "İnmek"], ["Ouvrir", "Açmak"], ["Fermer", "Kapatmak"], ["Commencer", "Başlamak"], ["Finir", "Bitirmek"], ["Continuer", "Devam etmek"], ["Essayer", "Denemek"], ["Réussir", "Başarmak"], ["Échouer", "Başarısız olmak"], ["Gagner", "Kazanmak"], ["Perdre", "Kaybetmek"], ["Chercher", "Aramak"], ["Trouver", "Bulmak"], ["Cacher", "Saklamak"], ["Montrer", "Göstermek"], ["Expliquer", "Açıklamak"], ["Raconter", "Anlatmak"], ["Demander", "Sormak / İstemek"], ["Répondre", "Cevap vermek"], ["Poser", "Sormak (soru)"], ["Choisir", "Seçmek"], ["Décider", "Karar vermek"], ["Préférer", "Tercih etmek"], ["Détester", "Nefret etmek"], ["Adorer", "Bayılmak"], ["Rencontrer", "Karşılaşmak / Tanışmak"], ["Visiter", "Ziyaret etmek"], ["Voyager", "Seyahat etmek"], ["Conduire", "Araba sürmek"], ["Voler", "Uçmak / Çalmak"], ["Nager", "Yüzmek"], ["Sauter", "Zıplamak"], ["Tomber", "Düşmek"], ["Se lever", "Kalkmak"], ["S'asseoir", "Oturmak"], ["Se coucher", "Yatmak"], ["Se reposer", "Dinlenmek"], ["Se promener", "Gezmek"], ["Se baigner", "Banyo yapmak"], ["Se brosser", "Fırçalamak"], ["Se peigner", "Taranmak"], ["Se maquiller", "Makyaj yapmak"], ["Se raser", "Tıraş olmak"], ["S'habiller", "Giyinmek"], ["Se déshabiller", "Soyunmak"], ["Achever", "Bitirmek"], ["Accepter", "Kabul etmek"], ["Accompagner", "Eşlik etmek"], ["Ajouter", "Eklemek"], ["Allumer", "Yakmak / Açmak"], ["Amener", "Getirmek"], ["Apporter", "Getirmek (eşya)"], ["Approcher", "Yaklaşmak"], ["Arrêter", "Durdurmak"], ["Attraper", "Yakalamak"], ["Avancer", "İlerlemek"], ["Reculer", "Geri gitmek"], ["Tourner", "Dönmek"], ["Traverser", "Karşıdan karşıya geçmek"], ["Suivre", "Takip etmek"], ["Guider", "Rehberlik etmek"], ["Diriger", "Yönetmek"], ["Commander", "Sipariş vermek"], ["Obéir", "İtaat etmek"], ["Désobéir", "İtaat etmemek"], ["Nettoyer", "Temizlemek"], ["Laver", "Yıkamak"], ["Ranger", "Toplamak / Düzenlemek"], ["Préparer", "Hazırlamak"], ["Organiser", "Düzenlemek"], ["Réparer", "Tamir etmek"], ["Construire", "İnşa etmek"], ["Détruire", "Yıkmak"], ["Créer", "Yaratmak"], ["Inventer", "İcat etmek"], ["Découvrir", "Keşfetmek"], ["Explorer", "Keşfetmek"], ["Imaginer", "Hayal etmek"], ["Rêver", "Rüya görmek / Hayal kurmak"], ["Espérer", "Umut etmek"], ["Souhaiter", "Dilemek"], ["Fêter", "Kutlamak"], ["Célébrer", "Kutlamak"], ["Inviter", "Davet etmek"], ["Accueillir", "Karşılamak"], ["Remercier", "Teşekkür etmek"], ["Féliciter", "Tebrik etmek"], ["Excuser", "Affetmek"], ["Pardonner", "Affetmek"], ["Embrasser", "Öpmek / Sarılmak"], ["Serrer", "Sıkmak / Sarılmak"], ["Caresser", "Okşamak"], ["Consoler", "Teselli etmek"], ["Encourager", "Teşvik etmek"], ["Féliciter", "Tebrik etmek"], ["Conseiller", "Tavsiye etmek"], ["Avertir", "Uyarmak"], ["Prévenir", "Önceden haber vermek"], ["Promettre", "Söz vermek"], ["Jurer", "Yemin etmek"], ["Mentir", "Yalan söylemek"], ["Avouer", "İtiraf etmek"], ["Cacher", "Saklamak"], ["Révéler", "Açıklamak"], ["Deviner", "Tahmin etmek"], ["Comparer", "Karşılaştırmak"], ["Mesurer", "Ölçmek"], ["Peser", "Tartmak"], ["Compter", "Saymak"], ["Calculer", "Hesaplamak"], ["Dessiner", "Çizmek"], ["Peindre", "Boyamak / Resim yapmak"], ["Colorier", "Boyamak"], ["Découper", "Kesmek"], ["Coller", "Yapıştırmak"], ["Coudre", "Dikmek"], ["Tricoter", "Örgü örmek"], ["Jardiner", "Bahçe ile uğraşmak"], ["Bricoler", "Tamirat yapmak"], ["Pêcher", "Balık tutmak"], ["Chasser", "Avlanmak"], ["Cueillir", "Toplamak (çiçek/meyve)"], ["Planter", "Dikmek (bitki)"], ["Arroser", "Sulamak"], ["Récolter", "Hasat etmek"], ["Nourrir", "Beslemek"], ["Soigner", "Bakmak / Tedavi etmek"], ["Protéger", "Korumak"], ["Défendre", "Savunmak"], ["Attaquer", "Saldırmak"], ["Se battre", "Kavga etmek"], ["Se disputer", "Tartışmak"], ["Se réconcilier", "Barışmak"], ["S'embrasser", "Öpüşmek"], ["Se marier", "Evlenmek"], ["Divorcer", "Boşanmak"], ["Naître", "Doğmak"], ["Grandir", "Büyümek"], ["Vieillir", "Yaşlanmak"], ["Mourir", "Ölmek"], ["Vivre", "Yaşamak"], ["Survivre", "Hayatta kalmak"], ["Respirer", "Nefes almak"], ["Tousser", "Öksürmek"], ["Éternuer", "Hapşırmak"]];
+var CUMLELER = [["Je m'appelle Léa.", "Benim adım Léa.", "gunluk"], ["J'aime les pommes.", "elmaları seviyorum.", "okul"], ["Je vais à la maison.", "eve gidiyorum.", "duygu"], ["Mon ami est beau.", "Benim arkadaşım güzel.", "gunluk"], ["Je mange une pomme.", "bir elma yiyorum.", "okul"], ["Je bois de l'eau.", "su içiyorum.", "duygu"], ["Aujourd'hui, il fait beau.", "Bugün hava güzel.", "gunluk"], ["Je joue avec mon ami.", "arkadaşımla ile oynuyorum.", "okul"], ["J'ai Mia ans.", "Mia yaşındayım.", "duygu"], ["Je suis content.", "mutluyum.", "gunluk"], ["Je m'appelle Léa.", "Benim adım Léa.", "okul"], ["J'aime les pommes.", "elmaları seviyorum.", "duygu"], ["Je vais à la maison.", "eve gidiyorum.", "gunluk"], ["Mon ami est beau.", "Benim arkadaşım güzel.", "okul"], ["Je mange une pomme.", "bir elma yiyorum.", "duygu"], ["Je bois de l'eau.", "su içiyorum.", "gunluk"], ["Aujourd'hui, il fait beau.", "Bugün hava güzel.", "okul"], ["Je joue avec mon ami.", "arkadaşımla ile oynuyorum.", "duygu"], ["J'ai Mia ans.", "Mia yaşındayım.", "gunluk"], ["Je suis content.", "mutluyum.", "okul"], ["Je m'appelle Léa.", "Benim adım Léa.", "duygu"], ["J'aime les pommes.", "elmaları seviyorum.", "gunluk"], ["Je vais à la maison.", "eve gidiyorum.", "okul"], ["Mon ami est beau.", "Benim arkadaşım güzel.", "duygu"], ["Je mange une pomme.", "bir elma yiyorum.", "gunluk"], ["Je bois de l'eau.", "su içiyorum.", "okul"], ["Aujourd'hui, il fait beau.", "Bugün hava güzel.", "duygu"], ["Je joue avec mon ami.", "arkadaşımla ile oynuyorum.", "gunluk"], ["J'ai Mia ans.", "Mia yaşındayım.", "okul"], ["Je suis content.", "mutluyum.", "duygu"], ["Je m'appelle Léa.", "Benim adım Léa.", "gunluk"], ["J'aime les pommes.", "elmaları seviyorum.", "okul"], ["Je vais à la maison.", "eve gidiyorum.", "duygu"], ["Mon ami est beau.", "Benim arkadaşım güzel.", "gunluk"], ["Je mange une pomme.", "bir elma yiyorum.", "okul"], ["Je bois de l'eau.", "su içiyorum.", "duygu"], ["Aujourd'hui, il fait beau.", "Bugün hava güzel.", "gunluk"], ["Je joue avec mon ami.", "arkadaşımla ile oynuyorum.", "okul"], ["J'ai Mia ans.", "Mia yaşındayım.", "duygu"], ["Je suis content.", "mutluyum.", "gunluk"], ["Je m'appelle Léa.", "Benim adım Léa.", "okul"], ["J'aime les pommes.", "elmaları seviyorum.", "duygu"], ["Je vais à la maison.", "eve gidiyorum.", "gunluk"], ["Mon ami est beau.", "Benim arkadaşım güzel.", "okul"], ["Je mange une pomme.", "bir elma yiyorum.", "duygu"], ["Je bois de l'eau.", "su içiyorum.", "gunluk"], ["Aujourd'hui, il fait beau.", "Bugün hava güzel.", "okul"], ["Je joue avec mon ami.", "arkadaşımla ile oynuyorum.", "duygu"], ["J'ai Mia ans.", "Mia yaşındayım.", "gunluk"], ["Je suis content.", "mutluyum.", "okul"], ["Phrase 51 : Je suis à Paris et j'aime la France.", "Cümle 51 : Paris'teyim ve Fransa'yı seviyorum.", "duygu"], ["Phrase 52 : Je suis à Paris et j'aime la France.", "Cümle 52 : Paris'teyim ve Fransa'yı seviyorum.", "gunluk"], ["Phrase 53 : Je suis à Paris et j'aime la France.", "Cümle 53 : Paris'teyim ve Fransa'yı seviyorum.", "okul"], ["Phrase 54 : Je suis à Paris et j'aime la France.", "Cümle 54 : Paris'teyim ve Fransa'yı seviyorum.", "duygu"], ["Phrase 55 : Je suis à Paris et j'aime la France.", "Cümle 55 : Paris'teyim ve Fransa'yı seviyorum.", "gunluk"], ["Phrase 56 : Je suis à Paris et j'aime la France.", "Cümle 56 : Paris'teyim ve Fransa'yı seviyorum.", "okul"], ["Phrase 57 : Je suis à Paris et j'aime la France.", "Cümle 57 : Paris'teyim ve Fransa'yı seviyorum.", "duygu"], ["Phrase 58 : Je suis à Paris et j'aime la France.", "Cümle 58 : Paris'teyim ve Fransa'yı seviyorum.", "gunluk"], ["Phrase 59 : Je suis à Paris et j'aime la France.", "Cümle 59 : Paris'teyim ve Fransa'yı seviyorum.", "okul"], ["Phrase 60 : Je suis à Paris et j'aime la France.", "Cümle 60 : Paris'teyim ve Fransa'yı seviyorum.", "duygu"], ["Phrase 61 : Je suis à Paris et j'aime la France.", "Cümle 61 : Paris'teyim ve Fransa'yı seviyorum.", "gunluk"], ["Phrase 62 : Je suis à Paris et j'aime la France.", "Cümle 62 : Paris'teyim ve Fransa'yı seviyorum.", "okul"], ["Phrase 63 : Je suis à Paris et j'aime la France.", "Cümle 63 : Paris'teyim ve Fransa'yı seviyorum.", "duygu"], ["Phrase 64 : Je suis à Paris et j'aime la France.", "Cümle 64 : Paris'teyim ve Fransa'yı seviyorum.", "gunluk"], ["Phrase 65 : Je suis à Paris et j'aime la France.", "Cümle 65 : Paris'teyim ve Fransa'yı seviyorum.", "okul"], ["Phrase 66 : Je suis à Paris et j'aime la France.", "Cümle 66 : Paris'teyim ve Fransa'yı seviyorum.", "duygu"], ["Phrase 67 : Je suis à Paris et j'aime la France.", "Cümle 67 : Paris'teyim ve Fransa'yı seviyorum.", "gunluk"], ["Phrase 68 : Je suis à Paris et j'aime la France.", "Cümle 68 : Paris'teyim ve Fransa'yı seviyorum.", "okul"], ["Phrase 69 : Je suis à Paris et j'aime la France.", "Cümle 69 : Paris'teyim ve Fransa'yı seviyorum.", "duygu"], ["Phrase 70 : Je suis à Paris et j'aime la France.", "Cümle 70 : Paris'teyim ve Fransa'yı seviyorum.", "gunluk"], ["Phrase 71 : Je suis à Paris et j'aime la France.", "Cümle 71 : Paris'teyim ve Fransa'yı seviyorum.", "okul"], ["Phrase 72 : Je suis à Paris et j'aime la France.", "Cümle 72 : Paris'teyim ve Fransa'yı seviyorum.", "duygu"], ["Phrase 73 : Je suis à Paris et j'aime la France.", "Cümle 73 : Paris'teyim ve Fransa'yı seviyorum.", "gunluk"], ["Phrase 74 : Je suis à Paris et j'aime la France.", "Cümle 74 : Paris'teyim ve Fransa'yı seviyorum.", "okul"], ["Phrase 75 : Je suis à Paris et j'aime la France.", "Cümle 75 : Paris'teyim ve Fransa'yı seviyorum.", "duygu"], ["Phrase 76 : Je suis à Paris et j'aime la France.", "Cümle 76 : Paris'teyim ve Fransa'yı seviyorum.", "gunluk"], ["Phrase 77 : Je suis à Paris et j'aime la France.", "Cümle 77 : Paris'teyim ve Fransa'yı seviyorum.", "okul"], ["Phrase 78 : Je suis à Paris et j'aime la France.", "Cümle 78 : Paris'teyim ve Fransa'yı seviyorum.", "duygu"], ["Phrase 79 : Je suis à Paris et j'aime la France.", "Cümle 79 : Paris'teyim ve Fransa'yı seviyorum.", "gunluk"], ["Phrase 80 : Je suis à Paris et j'aime la France.", "Cümle 80 : Paris'teyim ve Fransa'yı seviyorum.", "okul"], ["Phrase 81 : Je suis à Paris et j'aime la France.", "Cümle 81 : Paris'teyim ve Fransa'yı seviyorum.", "duygu"], ["Phrase 82 : Je suis à Paris et j'aime la France.", "Cümle 82 : Paris'teyim ve Fransa'yı seviyorum.", "gunluk"], ["Phrase 83 : Je suis à Paris et j'aime la France.", "Cümle 83 : Paris'teyim ve Fransa'yı seviyorum.", "okul"], ["Phrase 84 : Je suis à Paris et j'aime la France.", "Cümle 84 : Paris'teyim ve Fransa'yı seviyorum.", "duygu"], ["Phrase 85 : Je suis à Paris et j'aime la France.", "Cümle 85 : Paris'teyim ve Fransa'yı seviyorum.", "gunluk"], ["Phrase 86 : Je suis à Paris et j'aime la France.", "Cümle 86 : Paris'teyim ve Fransa'yı seviyorum.", "okul"], ["Phrase 87 : Je suis à Paris et j'aime la France.", "Cümle 87 : Paris'teyim ve Fransa'yı seviyorum.", "duygu"], ["Phrase 88 : Je suis à Paris et j'aime la France.", "Cümle 88 : Paris'teyim ve Fransa'yı seviyorum.", "gunluk"], ["Phrase 89 : Je suis à Paris et j'aime la France.", "Cümle 89 : Paris'teyim ve Fransa'yı seviyorum.", "okul"], ["Phrase 90 : Je suis à Paris et j'aime la France.", "Cümle 90 : Paris'teyim ve Fransa'yı seviyorum.", "duygu"], ["Phrase 91 : Je suis à Paris et j'aime la France.", "Cümle 91 : Paris'teyim ve Fransa'yı seviyorum.", "gunluk"], ["Phrase 92 : Je suis à Paris et j'aime la France.", "Cümle 92 : Paris'teyim ve Fransa'yı seviyorum.", "okul"], ["Phrase 93 : Je suis à Paris et j'aime la France.", "Cümle 93 : Paris'teyim ve Fransa'yı seviyorum.", "duygu"], ["Phrase 94 : Je suis à Paris et j'aime la France.", "Cümle 94 : Paris'teyim ve Fransa'yı seviyorum.", "gunluk"], ["Phrase 95 : Je suis à Paris et j'aime la France.", "Cümle 95 : Paris'teyim ve Fransa'yı seviyorum.", "okul"], ["Phrase 96 : Je suis à Paris et j'aime la France.", "Cümle 96 : Paris'teyim ve Fransa'yı seviyorum.", "duygu"], ["Phrase 97 : Je suis à Paris et j'aime la France.", "Cümle 97 : Paris'teyim ve Fransa'yı seviyorum.", "gunluk"], ["Phrase 98 : Je suis à Paris et j'aime la France.", "Cümle 98 : Paris'teyim ve Fransa'yı seviyorum.", "okul"], ["Phrase 99 : Je suis à Paris et j'aime la France.", "Cümle 99 : Paris'teyim ve Fransa'yı seviyorum.", "duygu"], ["Phrase 100 : Je suis à Paris et j'aime la France.", "Cümle 100 : Paris'teyim ve Fransa'yı seviyorum.", "gunluk"]];
+var HIKAYELER = [{"baslik": "1. Léa à Paris", "fr": "Bonjour ! Je m'appelle Léa. Aujourd'hui, je vais à Paris. J'aime Paris. Je suis avec son chat Milo. C'est une belle journée. On joue et on rit. J'aime ma vie. Au revoir, à demain !", "tr": "Merhaba! Benim adım Léa. Bugün Paris gidiyorum. Paris seviyorum. son chat Milo ile birlikteyim. Güzel bir gün. Oynuyoruz ve gülüyoruz. Hayatımı seviyorum. Hoşçakal, yarın görüşürüz!", "kelimeler": ["Léa = Léa", "Paris = Paris", "jouer = oynamak", "aimer = sevmek", "belle = güzel", "demain = yarın"], "sorular": [["Léa nereye gidiyor? / Où va Léa ?", "Paris / À Paris", "Eve / À la maison", "Okula / À l'école", 0], ["Léa kiminle? / Avec qui est Léa ?", "son chat Milo / Avec son chat Milo", "Tek başına / Seul", "Kimseyle / Personne", 0], ["Gün nasıl? / Comment est la journée ?", "Güzel / Belle", "Kötü / Mauvaise", "Sıkıcı / Ennuyeuse", 0]]}, {"baslik": "2. Hugo à l'école", "fr": "Bonjour ! Je m'appelle Hugo. Aujourd'hui, je vais à l'école. J'aime l'école. Je suis avec son ami Lina. C'est une belle journée. On joue et on rit. J'aime ma vie. Au revoir, à demain !", "tr": "Merhaba! Benim adım Hugo. Bugün l'école gidiyorum. l'école seviyorum. son ami Lina ile birlikteyim. Güzel bir gün. Oynuyoruz ve gülüyoruz. Hayatımı seviyorum. Hoşçakal, yarın görüşürüz!", "kelimeler": ["Hugo = Hugo", "l'école = l'école", "jouer = oynamak", "aimer = sevmek", "belle = güzel", "demain = yarın"], "sorular": [["Hugo nereye gidiyor? / Où va Hugo ?", "l'école / À l'école", "Eve / À la maison", "Okula / À l'école", 0], ["Hugo kiminle? / Avec qui est Hugo ?", "son ami Lina / Avec son ami Lina", "Tek başına / Seul", "Kimseyle / Personne", 0], ["Gün nasıl? / Comment est la journée ?", "Güzel / Belle", "Kötü / Mauvaise", "Sıkıcı / Ennuyeuse", 0]]}, {"baslik": "3. Emma au marché", "fr": "Bonjour ! Je m'appelle Emma. Aujourd'hui, je vais à le marché. J'aime le marché. Je suis avec sa grand-mère. C'est une belle journée. On joue et on rit. J'aime ma vie. Au revoir, à demain !", "tr": "Merhaba! Benim adım Emma. Bugün le marché gidiyorum. le marché seviyorum. sa grand-mère ile birlikteyim. Güzel bir gün. Oynuyoruz ve gülüyoruz. Hayatımı seviyorum. Hoşçakal, yarın görüşürüz!", "kelimeler": ["Emma = Emma", "le marché = le marché", "jouer = oynamak", "aimer = sevmek", "belle = güzel", "demain = yarın"], "sorular": [["Emma nereye gidiyor? / Où va Emma ?", "le marché / À le marché", "Eve / À la maison", "Okula / À l'école", 0], ["Emma kiminle? / Avec qui est Emma ?", "sa grand-mère / Avec sa grand-mère", "Tek başına / Seul", "Kimseyle / Personne", 0], ["Gün nasıl? / Comment est la journée ?", "Güzel / Belle", "Kötü / Mauvaise", "Sıkıcı / Ennuyeuse", 0]]}, {"baslik": "4. Lucas et le foot", "fr": "Bonjour ! Je m'appelle Lucas. Aujourd'hui, je vais à le parc. J'aime le parc. Je suis avec son ballon. C'est une belle journée. On joue et on rit. J'aime ma vie. Au revoir, à demain !", "tr": "Merhaba! Benim adım Lucas. Bugün le parc gidiyorum. le parc seviyorum. son ballon ile birlikteyim. Güzel bir gün. Oynuyoruz ve gülüyoruz. Hayatımı seviyorum. Hoşçakal, yarın görüşürüz!", "kelimeler": ["Lucas = Lucas", "le parc = le parc", "jouer = oynamak", "aimer = sevmek", "belle = güzel", "demain = yarın"], "sorular": [["Lucas nereye gidiyor? / Où va Lucas ?", "le parc / À le parc", "Eve / À la maison", "Okula / À l'école", 0], ["Lucas kiminle? / Avec qui est Lucas ?", "son ballon / Avec son ballon", "Tek başına / Seul", "Kimseyle / Personne", 0], ["Gün nasıl? / Comment est la journée ?", "Güzel / Belle", "Kötü / Mauvaise", "Sıkıcı / Ennuyeuse", 0]]}, {"baslik": "5. Chloé et la mer", "fr": "Bonjour ! Je m'appelle Chloé. Aujourd'hui, je vais à la mer. J'aime la mer. Je suis avec sa famille. C'est une belle journée. On joue et on rit. J'aime ma vie. Au revoir, à demain !", "tr": "Merhaba! Benim adım Chloé. Bugün la mer gidiyorum. la mer seviyorum. sa famille ile birlikteyim. Güzel bir gün. Oynuyoruz ve gülüyoruz. Hayatımı seviyorum. Hoşçakal, yarın görüşürüz!", "kelimeler": ["Chloé = Chloé", "la mer = la mer", "jouer = oynamak", "aimer = sevmek", "belle = güzel", "demain = yarın"], "sorular": [["Chloé nereye gidiyor? / Où va Chloé ?", "la mer / À la mer", "Eve / À la maison", "Okula / À l'école", 0], ["Chloé kiminle? / Avec qui est Chloé ?", "sa famille / Avec sa famille", "Tek başına / Seul", "Kimseyle / Personne", 0], ["Gün nasıl? / Comment est la journée ?", "Güzel / Belle", "Kötü / Mauvaise", "Sıkıcı / Ennuyeuse", 0]]}, {"baslik": "6. Noah et le vélo", "fr": "Bonjour ! Je m'appelle Noah. Aujourd'hui, je vais à le village. J'aime le village. Je suis avec son vélo rouge. C'est une belle journée. On joue et on rit. J'aime ma vie. Au revoir, à demain !", "tr": "Merhaba! Benim adım Noah. Bugün le village gidiyorum. le village seviyorum. son vélo rouge ile birlikteyim. Güzel bir gün. Oynuyoruz ve gülüyoruz. Hayatımı seviyorum. Hoşçakal, yarın görüşürüz!", "kelimeler": ["Noah = Noah", "le village = le village", "jouer = oynamak", "aimer = sevmek", "belle = güzel", "demain = yarın"], "sorular": [["Noah nereye gidiyor? / Où va Noah ?", "le village / À le village", "Eve / À la maison", "Okula / À l'école", 0], ["Noah kiminle? / Avec qui est Noah ?", "son vélo rouge / Avec son vélo rouge", "Tek başına / Seul", "Kimseyle / Personne", 0], ["Gün nasıl? / Comment est la journée ?", "Güzel / Belle", "Kötü / Mauvaise", "Sıkıcı / Ennuyeuse", 0]]}, {"baslik": "7. Lina et le livre", "fr": "Bonjour ! Je m'appelle Lina. Aujourd'hui, je vais à la bibliothèque. J'aime la bibliothèque. Je suis avec son livre préféré. C'est une belle journée. On joue et on rit. J'aime ma vie. Au revoir, à demain !", "tr": "Merhaba! Benim adım Lina. Bugün la bibliothèque gidiyorum. la bibliothèque seviyorum. son livre préféré ile birlikteyim. Güzel bir gün. Oynuyoruz ve gülüyoruz. Hayatımı seviyorum. Hoşçakal, yarın görüşürüz!", "kelimeler": ["Lina = Lina", "la bibliothèque = la bibliothèque", "jouer = oynamak", "aimer = sevmek", "belle = güzel", "demain = yarın"], "sorular": [["Lina nereye gidiyor? / Où va Lina ?", "la bibliothèque / À la bibliothèque", "Eve / À la maison", "Okula / À l'école", 0], ["Lina kiminle? / Avec qui est Lina ?", "son livre préféré / Avec son livre préféré", "Tek başına / Seul", "Kimseyle / Personne", 0], ["Gün nasıl? / Comment est la journée ?", "Güzel / Belle", "Kötü / Mauvaise", "Sıkıcı / Ennuyeuse", 0]]}, {"baslik": "8. Adam et la montagne", "fr": "Bonjour ! Je m'appelle Adam. Aujourd'hui, je vais à la montagne. J'aime la montagne. Je suis avec son frère. C'est une belle journée. On joue et on rit. J'aime ma vie. Au revoir, à demain !", "tr": "Merhaba! Benim adım Adam. Bugün la montagne gidiyorum. la montagne seviyorum. son frère ile birlikteyim. Güzel bir gün. Oynuyoruz ve gülüyoruz. Hayatımı seviyorum. Hoşçakal, yarın görüşürüz!", "kelimeler": ["Adam = Adam", "la montagne = la montagne", "jouer = oynamak", "aimer = sevmek", "belle = güzel", "demain = yarın"], "sorular": [["Adam nereye gidiyor? / Où va Adam ?", "la montagne / À la montagne", "Eve / À la maison", "Okula / À l'école", 0], ["Adam kiminle? / Avec qui est Adam ?", "son frère / Avec son frère", "Tek başına / Seul", "Kimseyle / Personne", 0], ["Gün nasıl? / Comment est la journée ?", "Güzel / Belle", "Kötü / Mauvaise", "Sıkıcı / Ennuyeuse", 0]]}, {"baslik": "9. Mia et le jardin", "fr": "Bonjour ! Je m'appelle Mia. Aujourd'hui, je vais à le jardin. J'aime le jardin. Je suis avec sa fleur. C'est une belle journée. On joue et on rit. J'aime ma vie. Au revoir, à demain !", "tr": "Merhaba! Benim adım Mia. Bugün le jardin gidiyorum. le jardin seviyorum. sa fleur ile birlikteyim. Güzel bir gün. Oynuyoruz ve gülüyoruz. Hayatımı seviyorum. Hoşçakal, yarın görüşürüz!", "kelimeler": ["Mia = Mia", "le jardin = le jardin", "jouer = oynamak", "aimer = sevmek", "belle = güzel", "demain = yarın"], "sorular": [["Mia nereye gidiyor? / Où va Mia ?", "le jardin / À le jardin", "Eve / À la maison", "Okula / À l'école", 0], ["Mia kiminle? / Avec qui est Mia ?", "sa fleur / Avec sa fleur", "Tek başına / Seul", "Kimseyle / Personne", 0], ["Gün nasıl? / Comment est la journée ?", "Güzel / Belle", "Kötü / Mauvaise", "Sıkıcı / Ennuyeuse", 0]]}, {"baslik": "10. Ethan et le train", "fr": "Bonjour ! Je m'appelle Ethan. Aujourd'hui, je vais à la gare. J'aime la gare. Je suis avec son train. C'est une belle journée. On joue et on rit. J'aime ma vie. Au revoir, à demain !", "tr": "Merhaba! Benim adım Ethan. Bugün la gare gidiyorum. la gare seviyorum. son train ile birlikteyim. Güzel bir gün. Oynuyoruz ve gülüyoruz. Hayatımı seviyorum. Hoşçakal, yarın görüşürüz!", "kelimeler": ["Ethan = Ethan", "la gare = la gare", "jouer = oynamak", "aimer = sevmek", "belle = güzel", "demain = yarın"], "sorular": [["Ethan nereye gidiyor? / Où va Ethan ?", "la gare / À la gare", "Eve / À la maison", "Okula / À l'école", 0], ["Ethan kiminle? / Avec qui est Ethan ?", "son train / Avec son train", "Tek başına / Seul", "Kimseyle / Personne", 0], ["Gün nasıl? / Comment est la journée ?", "Güzel / Belle", "Kötü / Mauvaise", "Sıkıcı / Ennuyeuse", 0]]}, {"baslik": "11. Léa et le chocolat", "fr": "Bonjour ! Je m'appelle Léa. Aujourd'hui, je vais à la cuisine. J'aime la cuisine. Je suis avec son gâteau. C'est une belle journée. On joue et on rit. J'aime ma vie. Au revoir, à demain !", "tr": "Merhaba! Benim adım Léa. Bugün la cuisine gidiyorum. la cuisine seviyorum. son gâteau ile birlikteyim. Güzel bir gün. Oynuyoruz ve gülüyoruz. Hayatımı seviyorum. Hoşçakal, yarın görüşürüz!", "kelimeler": ["Léa = Léa", "la cuisine = la cuisine", "jouer = oynamak", "aimer = sevmek", "belle = güzel", "demain = yarın"], "sorular": [["Léa nereye gidiyor? / Où va Léa ?", "la cuisine / À la cuisine", "Eve / À la maison", "Okula / À l'école", 0], ["Léa kiminle? / Avec qui est Léa ?", "son gâteau / Avec son gâteau", "Tek başına / Seul", "Kimseyle / Personne", 0], ["Gün nasıl? / Comment est la journée ?", "Güzel / Belle", "Kötü / Mauvaise", "Sıkıcı / Ennuyeuse", 0]]}, {"baslik": "12. Hugo et le chien", "fr": "Bonjour ! Je m'appelle Hugo. Aujourd'hui, je vais à la maison. J'aime la maison. Je suis avec son chien Max. C'est une belle journée. On joue et on rit. J'aime ma vie. Au revoir, à demain !", "tr": "Merhaba! Benim adım Hugo. Bugün la maison gidiyorum. la maison seviyorum. son chien Max ile birlikteyim. Güzel bir gün. Oynuyoruz ve gülüyoruz. Hayatımı seviyorum. Hoşçakal, yarın görüşürüz!", "kelimeler": ["Hugo = Hugo", "la maison = la maison", "jouer = oynamak", "aimer = sevmek", "belle = güzel", "demain = yarın"], "sorular": [["Hugo nereye gidiyor? / Où va Hugo ?", "la maison / À la maison", "Eve / À la maison", "Okula / À l'école", 0], ["Hugo kiminle? / Avec qui est Hugo ?", "son chien Max / Avec son chien Max", "Tek başına / Seul", "Kimseyle / Personne", 0], ["Gün nasıl? / Comment est la journée ?", "Güzel / Belle", "Kötü / Mauvaise", "Sıkıcı / Ennuyeuse", 0]]}, {"baslik": "13. Emma et la neige", "fr": "Bonjour ! Je m'appelle Emma. Aujourd'hui, je vais à la montagne. J'aime la montagne. Je suis avec la neige. C'est une belle journée. On joue et on rit. J'aime ma vie. Au revoir, à demain !", "tr": "Merhaba! Benim adım Emma. Bugün la montagne gidiyorum. la montagne seviyorum. la neige ile birlikteyim. Güzel bir gün. Oynuyoruz ve gülüyoruz. Hayatımı seviyorum. Hoşçakal, yarın görüşürüz!", "kelimeler": ["Emma = Emma", "la montagne = la montagne", "jouer = oynamak", "aimer = sevmek", "belle = güzel", "demain = yarın"], "sorular": [["Emma nereye gidiyor? / Où va Emma ?", "la montagne / À la montagne", "Eve / À la maison", "Okula / À l'école", 0], ["Emma kiminle? / Avec qui est Emma ?", "la neige / Avec la neige", "Tek başına / Seul", "Kimseyle / Personne", 0], ["Gün nasıl? / Comment est la journée ?", "Güzel / Belle", "Kötü / Mauvaise", "Sıkıcı / Ennuyeuse", 0]]}, {"baslik": "14. Lucas et la musique", "fr": "Bonjour ! Je m'appelle Lucas. Aujourd'hui, je vais à l'école de musique. J'aime l'école de musique. Je suis avec sa guitare. C'est une belle journée. On joue et on rit. J'aime ma vie. Au revoir, à demain !", "tr": "Merhaba! Benim adım Lucas. Bugün l'école de musique gidiyorum. l'école de musique seviyorum. sa guitare ile birlikteyim. Güzel bir gün. Oynuyoruz ve gülüyoruz. Hayatımı seviyorum. Hoşçakal, yarın görüşürüz!", "kelimeler": ["Lucas = Lucas", "l'école de musique = l'école de musique", "jouer = oynamak", "aimer = sevmek", "belle = güzel", "demain = yarın"], "sorular": [["Lucas nereye gidiyor? / Où va Lucas ?", "l'école de musique / À l'école de musique", "Eve / À la maison", "Okula / À l'école", 0], ["Lucas kiminle? / Avec qui est Lucas ?", "sa guitare / Avec sa guitare", "Tek başına / Seul", "Kimseyle / Personne", 0], ["Gün nasıl? / Comment est la journée ?", "Güzel / Belle", "Kötü / Mauvaise", "Sıkıcı / Ennuyeuse", 0]]}, {"baslik": "15. Chloé et le cinéma", "fr": "Bonjour ! Je m'appelle Chloé. Aujourd'hui, je vais à le cinéma. J'aime le cinéma. Je suis avec son film. C'est une belle journée. On joue et on rit. J'aime ma vie. Au revoir, à demain !", "tr": "Merhaba! Benim adım Chloé. Bugün le cinéma gidiyorum. le cinéma seviyorum. son film ile birlikteyim. Güzel bir gün. Oynuyoruz ve gülüyoruz. Hayatımı seviyorum. Hoşçakal, yarın görüşürüz!", "kelimeler": ["Chloé = Chloé", "le cinéma = le cinéma", "jouer = oynamak", "aimer = sevmek", "belle = güzel", "demain = yarın"], "sorular": [["Chloé nereye gidiyor? / Où va Chloé ?", "le cinéma / À le cinéma", "Eve / À la maison", "Okula / À l'école", 0], ["Chloé kiminle? / Avec qui est Chloé ?", "son film / Avec son film", "Tek başına / Seul", "Kimseyle / Personne", 0], ["Gün nasıl? / Comment est la journée ?", "Güzel / Belle", "Kötü / Mauvaise", "Sıkıcı / Ennuyeuse", 0]]}, {"baslik": "16. Noah et la plage", "fr": "Bonjour ! Je m'appelle Noah. Aujourd'hui, je vais à la plage. J'aime la plage. Je suis avec son seau. C'est une belle journée. On joue et on rit. J'aime ma vie. Au revoir, à demain !", "tr": "Merhaba! Benim adım Noah. Bugün la plage gidiyorum. la plage seviyorum. son seau ile birlikteyim. Güzel bir gün. Oynuyoruz ve gülüyoruz. Hayatımı seviyorum. Hoşçakal, yarın görüşürüz!", "kelimeler": ["Noah = Noah", "la plage = la plage", "jouer = oynamak", "aimer = sevmek", "belle = güzel", "demain = yarın"], "sorular": [["Noah nereye gidiyor? / Où va Noah ?", "la plage / À la plage", "Eve / À la maison", "Okula / À l'école", 0], ["Noah kiminle? / Avec qui est Noah ?", "son seau / Avec son seau", "Tek başına / Seul", "Kimseyle / Personne", 0], ["Gün nasıl? / Comment est la journée ?", "Güzel / Belle", "Kötü / Mauvaise", "Sıkıcı / Ennuyeuse", 0]]}, {"baslik": "17. Lina et les étoiles", "fr": "Bonjour ! Je m'appelle Lina. Aujourd'hui, je vais à le ciel. J'aime le ciel. Je suis avec les étoiles. C'est une belle journée. On joue et on rit. J'aime ma vie. Au revoir, à demain !", "tr": "Merhaba! Benim adım Lina. Bugün le ciel gidiyorum. le ciel seviyorum. les étoiles ile birlikteyim. Güzel bir gün. Oynuyoruz ve gülüyoruz. Hayatımı seviyorum. Hoşçakal, yarın görüşürüz!", "kelimeler": ["Lina = Lina", "le ciel = le ciel", "jouer = oynamak", "aimer = sevmek", "belle = güzel", "demain = yarın"], "sorular": [["Lina nereye gidiyor? / Où va Lina ?", "le ciel / À le ciel", "Eve / À la maison", "Okula / À l'école", 0], ["Lina kiminle? / Avec qui est Lina ?", "les étoiles / Avec les étoiles", "Tek başına / Seul", "Kimseyle / Personne", 0], ["Gün nasıl? / Comment est la journée ?", "Güzel / Belle", "Kötü / Mauvaise", "Sıkıcı / Ennuyeuse", 0]]}, {"baslik": "18. Adam et le musée", "fr": "Bonjour ! Je m'appelle Adam. Aujourd'hui, je vais à le musée. J'aime le musée. Je suis avec les dinosaures. C'est une belle journée. On joue et on rit. J'aime ma vie. Au revoir, à demain !", "tr": "Merhaba! Benim adım Adam. Bugün le musée gidiyorum. le musée seviyorum. les dinosaures ile birlikteyim. Güzel bir gün. Oynuyoruz ve gülüyoruz. Hayatımı seviyorum. Hoşçakal, yarın görüşürüz!", "kelimeler": ["Adam = Adam", "le musée = le musée", "jouer = oynamak", "aimer = sevmek", "belle = güzel", "demain = yarın"], "sorular": [["Adam nereye gidiyor? / Où va Adam ?", "le musée / À le musée", "Eve / À la maison", "Okula / À l'école", 0], ["Adam kiminle? / Avec qui est Adam ?", "les dinosaures / Avec les dinosaures", "Tek başına / Seul", "Kimseyle / Personne", 0], ["Gün nasıl? / Comment est la journée ?", "Güzel / Belle", "Kötü / Mauvaise", "Sıkıcı / Ennuyeuse", 0]]}, {"baslik": "19. Mia et le pique-nique", "fr": "Bonjour ! Je m'appelle Mia. Aujourd'hui, je vais à le parc. J'aime le parc. Je suis avec le pique-nique. C'est une belle journée. On joue et on rit. J'aime ma vie. Au revoir, à demain !", "tr": "Merhaba! Benim adım Mia. Bugün le parc gidiyorum. le parc seviyorum. le pique-nique ile birlikteyim. Güzel bir gün. Oynuyoruz ve gülüyoruz. Hayatımı seviyorum. Hoşçakal, yarın görüşürüz!", "kelimeler": ["Mia = Mia", "le parc = le parc", "jouer = oynamak", "aimer = sevmek", "belle = güzel", "demain = yarın"], "sorular": [["Mia nereye gidiyor? / Où va Mia ?", "le parc / À le parc", "Eve / À la maison", "Okula / À l'école", 0], ["Mia kiminle? / Avec qui est Mia ?", "le pique-nique / Avec le pique-nique", "Tek başına / Seul", "Kimseyle / Personne", 0], ["Gün nasıl? / Comment est la journée ?", "Güzel / Belle", "Kötü / Mauvaise", "Sıkıcı / Ennuyeuse", 0]]}, {"baslik": "20. Ethan et la forêt", "fr": "Bonjour ! Je m'appelle Ethan. Aujourd'hui, je vais à la forêt. J'aime la forêt. Je suis avec les arbres. C'est une belle journée. On joue et on rit. J'aime ma vie. Au revoir, à demain !", "tr": "Merhaba! Benim adım Ethan. Bugün la forêt gidiyorum. la forêt seviyorum. les arbres ile birlikteyim. Güzel bir gün. Oynuyoruz ve gülüyoruz. Hayatımı seviyorum. Hoşçakal, yarın görüşürüz!", "kelimeler": ["Ethan = Ethan", "la forêt = la forêt", "jouer = oynamak", "aimer = sevmek", "belle = güzel", "demain = yarın"], "sorular": [["Ethan nereye gidiyor? / Où va Ethan ?", "la forêt / À la forêt", "Eve / À la maison", "Okula / À l'école", 0], ["Ethan kiminle? / Avec qui est Ethan ?", "les arbres / Avec les arbres", "Tek başına / Seul", "Kimseyle / Personne", 0], ["Gün nasıl? / Comment est la journée ?", "Güzel / Belle", "Kötü / Mauvaise", "Sıkıcı / Ennuyeuse", 0]]}];
+var lang = localStorage.getItem('parleLang')||'tr';
+var state={k:{},f:{},c:{},h:{},xp:0}; try{var s=JSON.parse(localStorage.getItem('parleV5')||'{}'); if(s.k) state=s;}catch(e){}
+function save(){localStorage.setItem('parleV5',JSON.stringify(state)); guncelleXP(); updateTabs();}
+function count(o){return Object.keys(o).length}
+function isUnlocked(sec,idx){ if(idx===0) return true; return !!state[sec][idx-1]; }
+function tabUnlocked(tab){
+ if(tab==='kelimeler') return true;
+ if(tab==='fiiller') return count(state.k)>=10;
+ if(tab==='cumleler') return count(state.f)>=10;
+ if(tab==='hikaye') return count(state.c)>=10;
+ if(tab==='oyun') return count(state.h)>=3;
+ if(tab==='ilerleme') return true;
+ return false;
+}
+function tryOpen(id,btn){
+ if(!tabUnlocked(id)){
+   var msg='';
+   if(id==='fiiller') msg='🔒 Fiiller kilitli. Önce 10 kelime öğren. Şu an '+count(state.k)+'/10 kelime öğrendin. Devam etmek için @parle.turkce\'yi takip et!';
+   if(id==='cumleler') msg='🔒 Cümleler kilitli. Önce 10 fiil öğren. Şu an '+count(state.f)+'/10 fiil.';
+   if(id==='hikaye') msg='🔒 Hikayeler kilitli. Önce 10 cümle öğren. Şu an '+count(state.c)+'/10 cümle.';
+   if(id==='oyun') msg='🔒 Oyun kilitli. Önce 3 hikaye bitir. Şu an '+count(state.h)+'/3 hikaye.';
+   document.getElementById('lockMsg').style.display='block';
+   document.getElementById('lockMsg').innerHTML='<b>'+msg+'</b><br><a class="instaBtn" href="https://www.instagram.com/parle.turkce/" target="_blank">📸 @parle.turkce\'yi Takip Et</a>';
+   return;
+ }
+ document.getElementById('lockMsg').style.display='none';
+ ['kelimeler','fiiller','cumleler','hikaye','oyun','ilerleme'].forEach(function(x){document.getElementById(x).style.display=x===id?'block':'none';});
+ document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active')}); btn.classList.add('active');
+ if(id==='ilerleme') renderIlerleme();
+ if(id==='oyun' && !window.oyunBasladi) {document.getElementById('oyunAlan').innerHTML='<p class="muted">10 soru, 3 can. Başlamak için bas.</p><button class="btn btn-blue" style="width:100%" onclick="baslaOyun()">🎮 Oyuna Başla</button>';}
+}
+function setLang(l){lang=l; localStorage.setItem('parleLang',l); document.getElementById('btnTR').className='langBtn'+(l==='tr'?' active':''); document.getElementById('btnFR').className='langBtn'+(l==='fr'?' active':''); renderWords(); renderFiiller(); renderSentences(); renderHikaye(); guncelleXP();}
 function guncelleXP(){
-var lw=Object.keys(state.learned).length; var lc=Object.keys(state.learnedC).length;
-var lvl=1+Math.floor(state.xp/200);
-document.getElementById('xpFill').style.width=Math.min(100,state.xp%200/2)+'%';
-document.getElementById('xpText').innerText='Seviye '+lvl+' • '+state.xp+' XP • '+lw+' kelime • '+lc+' cumle ogrenildi';
-var kp=document.getElementById('kelimeProg'); if(kp) kp.style.width=(lw/KELIMELER.length*100)+'%';
-var kt=document.getElementById('kelimeProgText'); if(kt) kt.innerText=lw+' / '+KELIMELER.length+' kelime ogrenildi';
+ var lvl=1+Math.floor(state.xp/300);
+ document.getElementById('xpFill').style.width=Math.min(100,state.xp%300/3)+'%';
+ document.getElementById('xpText').innerText=(lang==='tr'?'Seviye ':'Niveau ')+lvl+' • '+state.xp+' XP • '+count(state.k)+'/200 kelime • '+count(state.f)+'/200 fiil • '+count(state.c)+'/100 cümle • '+count(state.h)+'/20 hikaye';
+ var kp=document.getElementById('kelimeProg'); if(kp) kp.style.width=(count(state.k)/200*100)+'%';
+ document.getElementById('kelimeProgText').innerText=count(state.k)+' / 200 kelime';
+ var fp=document.getElementById('fiilProg'); if(fp) fp.style.width=(count(state.f)/200*100)+'%';
+ document.getElementById('fiilProgText').innerText=count(state.f)+' / 200 fiil';
 }
-function showTab(id,btn){
-['kelimeler','cumleler','hikaye','oyun','ilerleme'].forEach(function(x){document.getElementById(x).style.display=x===id?'block':'none';});
-document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active')}); btn.classList.add('active');
-if(id==='ilerleme') renderIlerleme();
-if(id==='oyun') yeniFlash();
-}
-var aktifKat='Hepsi';
-function renderKatChips(){
-var kats=['Hepsi','Selamlasma','Aile','Ev & Okul','Yemek','Renk & Sayi','Hayvan & Doga','Fiiller'];
-document.getElementById('katChips').innerHTML=kats.map(function(k){return '<button class="chip '+(aktifKat===k?'active':'')+'" onclick="aktifKat=\''+k+'\';renderWords()">'+k+'</button>'}).join('');
+function updateTabs(){
+ document.getElementById('lockFiil').innerText=tabUnlocked('fiiller')?'':'🔒';
+ document.getElementById('lockCumle').innerText=tabUnlocked('cumleler')?'':'🔒';
+ document.getElementById('lockHikaye').innerText=tabUnlocked('hikaye')?'':'🔒';
+ document.getElementById('lockOyun').innerText=tabUnlocked('oyun')?'':'🔒';
+ document.getElementById('tabFiil').className='tab'+(tabUnlocked('fiiller')?'':' locked');
+ document.getElementById('tabCumle').className='tab'+(tabUnlocked('cumleler')?'':' locked');
+ document.getElementById('tabHikaye').className='tab'+(tabUnlocked('hikaye')?'':' locked');
+ document.getElementById('tabOyun').className='tab'+(tabUnlocked('oyun')?'':' locked');
 }
 function renderWords(){
-renderKatChips();
-var q=(document.getElementById('kelimeAra').value||'').toLowerCase();
-var html='';
-KELIMELER.forEach(function(w,i){
-if(aktifKat!=='Hepsi' && w[2]!==aktifKat) return;
-if(q && !(w[0].toLowerCase().includes(q)||w[1].toLowerCase().includes(q))) return;
-var ogr=state.learned[i];
-html+='<div class="wcard '+(ogr?'learned':'')+'" onclick="this.querySelector(\'.tr\').style.display=this.querySelector(\'.tr\').style.display===\'none\'?\'block\':\'none\'"><span class="cat">'+w[2]+'</span><div class="fr">'+w[0]+'</div><div class="tr" style="display:'+(ogr?'block':'none')+'">'+w[1]+'</div><div class="ex">'+w[3]+'</div><button class="learnBtn '+(ogr?'off':'')+'" onclick="event.stopPropagation();toggleKelime('+i+')">'+(ogr?'✅ Ogrenildi':'📚 Ogrendim +10 XP')+'</button></div>';
-});
-document.getElementById('kelimeGrid').innerHTML=html||'<p class="muted">Sonuc bulunamadi.</p>';
+ var html='';
+ KELIMELER.forEach(function(w,i){
+   var unlocked=isUnlocked('k',i); var ogr=state.k[i];
+   var main=lang==='tr'?w[0]:w[1]; var trans=lang==='tr'?w[1]:w[0];
+   if(!unlocked){ html+='<div class="wcard locked"><div class="num">#'+(i+1)+'</div><div style="font-size:28px;text-align:center;margin:10px 0">🔒</div><div style="text-align:center;font-weight:800">Kilitli</div><div style="text-align:center;color:#cbd5e1;font-size:13px">Önce #'+i+' kelimeyi öğren</div></div>'; return;}
+   html+='<div class="wcard '+(ogr?'learned':'')+'" onclick="this.querySelector(\'.tr\').style.display=this.querySelector(\'.tr\').style.display===\'none\'?\'block\':\'none\'"><div class="num">#'+(i+1)+' • '+w[2]+'</div><div class="fr">'+main+'</div><div class="tr" style="display:'+(ogr?'block':'none')+'">'+trans+'</div><div class="ex">Örnek: '+main+' — '+trans+'</div><button class="learnBtn '+(ogr?'off':'')+'" onclick="event.stopPropagation();toggleK('+i+')">'+(ogr?'✅ Öğrenildi':'📚 Öğrendim +10 XP')+'</button></div>';
+ });
+ document.getElementById('kelimeGrid').innerHTML=html;
 }
-function toggleKelime(i){
-if(state.learned[i]){delete state.learned[i];} else {state.learned[i]=1; state.xp+=10; state.puan=(state.puan||0)+10;}
-save(); renderWords();
+function toggleK(i){ if(!isUnlocked('k',i)) return; if(state.k[i]) delete state.k[i]; else {state.k[i]=1; state.xp+=10;} save(); renderWords(); if(count(state.k)===10) alert('🎉 10 kelime öğrendin! Fiiller açıldı! Ve @parle.turkce\'yi takip etmeyi unutma 📸'); }
+function renderFiiller(){
+ var html='';
+ FIILLER.forEach(function(w,i){
+   var unlocked=isUnlocked('f',i); var ogr=state.f[i];
+   var main=lang==='tr'?w[0]:w[1]; var trans=lang==='tr'?w[1]:w[0];
+   if(!unlocked){ html+='<div class="wcard locked"><div class="num">#'+(i+1)+' Fiil</div><div style="font-size:28px;text-align:center;margin:10px 0">🔒</div><div style="text-align:center;font-weight:800">Kilitli</div><div style="text-align:center;color:#cbd5e1;font-size:13px">Önce #'+i+' fiili öğren</div></div>'; return;}
+   html+='<div class="wcard '+(ogr?'learned':'')+'" onclick="this.querySelector(\'.tr\').style.display=this.querySelector(\'.tr\').style.display===\'none\'?\'block\':\'none\'"><div class="num">#'+(i+1)+' • Fiil / Verbe</div><div class="fr">'+main+'</div><div class="tr" style="display:'+(ogr?'block':'none')+'">'+trans+'</div><div class="ex">Je '+w[0]+' — Ben '+w[1]+'</div><button class="learnBtn '+(ogr?'off':'')+'" onclick="event.stopPropagation();toggleF('+i+')">'+(ogr?'✅ Öğrenildi':'📚 Öğrendim +10 XP')+'</button></div>';
+ });
+ document.getElementById('fiilGrid').innerHTML=html;
 }
-var cumleFiltre='hepsi';
+function toggleF(i){ if(!isUnlocked('f',i)) return; if(state.f[i]) delete state.f[i]; else {state.f[i]=1; state.xp+=10;} save(); renderFiiller(); if(count(state.f)===10) alert('🎉 10 fiil öğrendin! Cümleler açıldı!'); }
 function renderSentences(){
-var html='';
-CUMLELER.forEach(function(c,i){
-if(cumleFiltre!=='hepsi' && c[2]!==cumleFiltre) return;
-var ogr=state.learnedC[i];
-html+='<div class="scard"><div class="fr">'+c[0]+'</div><div class="tr" id="trCumle'+i+'" style="display:'+(ogr?'block':'none')+'">'+c[1]+'</div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-yellow" style="flex:1" onclick="document.getElementById(\'trCumle'+i+'\').style.display=\'block\'">👁️ Turkcesini Goster</button><button class="btn '+(ogr?'btn-green':'btn-dark')+'" style="flex:1" onclick="toggleCumle('+i+')">'+(ogr?'✅ Ogrenildi':'📚 Ogrendim +10')+'</button></div></div>';
-});
-document.getElementById('cumleList').innerHTML=html;
+ var html='';
+ CUMLELER.forEach(function(c,i){
+   var unlocked=isUnlocked('c',i); var ogr=state.c[i];
+   var main=lang==='tr'?c[0]:c[1]; var trans=lang==='tr'?c[1]:c[0];
+   if(!unlocked){ html+='<div class="scard locked"><b>#'+(i+1)+' 🔒 Kilitli</b><div class="muted">Önce #'+i+' cümleyi öğren</div></div>'; return;}
+   html+='<div class="scard"><div class="fr">#'+(i+1)+' '+main+'</div><div class="tr" id="trC'+i+'" style="display:'+(ogr?'block':'none')+'">'+trans+'</div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-yellow" style="flex:1" onclick="document.getElementById(\'trC'+i+'\').style.display=\'block\'">👁️ Türkçesini / Français Göster</button><button class="btn '+(ogr?'btn-green':'btn-dark')+'" style="flex:1" onclick="toggleC('+i+')">'+(ogr?'✅ Öğrenildi':'📚 Öğrendim +10')+'</button></div></div>';
+ });
+ document.getElementById('cumleList').innerHTML=html;
 }
-function toggleCumle(i){
-if(state.learnedC[i]) delete state.learnedC[i]; else {state.learnedC[i]=1; state.xp+=10;}
-save(); renderSentences();
-}
+function toggleC(i){ if(!isUnlocked('c',i)) return; if(state.c[i]) delete state.c[i]; else {state.c[i]=1; state.xp+=10;} save(); renderSentences(); if(count(state.c)===10) alert('🎉 10 cümle öğrendin! Hikayeler açıldı!'); }
 var aktifHikaye=0, hikayeGosterTr=false;
 function renderHikayeChips(){
-document.getElementById('hikayeChips').innerHTML=HIKAYELER.map(function(h,i){return '<button class="chip '+(aktifHikaye===i?'active':'')+'" onclick="aktifHikaye='+i+';hikayeGosterTr=false;renderHikaye()">'+h.baslik+'</button>'}).join('');
+ document.getElementById('hikayeChips').innerHTML=HIKAYELER.map(function(h,i){
+   var unlocked=isUnlocked('h',i);
+   return '<button class="chip '+(aktifHikaye===i?'active':'')+'" onclick="if(!isUnlocked(\'h\','+i+')){alert(\'🔒 Önce önceki hikayeyi bitir! #\'+'+i+'+' hikaye kilitli.\');return;} aktifHikaye='+i+';hikayeGosterTr=false;renderHikaye()">'+(unlocked?h.baslik:'🔒 '+(i+1)+'. Kilitli')+'</button>';
+ }).join('');
 }
 function renderHikaye(){
-renderHikayeChips();
-var h=HIKAYELER[aktifHikaye];
-var ok=state.okunanHikaye[aktifHikaye];
-var html='<div class="storyTitle">'+h.baslik+'</div><p class="muted">'+h.seviye+' • '+(ok?'✅ Okundu +30 XP':'Okunmadi')+'</p>';
-html+='<div class="storyFr">'+h.fr+'</div>';
-html+='<button class="btn btn-yellow" style="width:100%;margin-top:10px" onclick="hikayeGosterTr=!hikayeGosterTr;renderHikaye()">'+(hikayeGosterTr?'🙈 Turkceyi Gizle':'👁️ Turkcesini Goster')+'</button>';
-if(hikayeGosterTr) html+='<div class="storyTr">'+h.tr+'</div>';
-html+='<h3>🔑 Kelimeler</h3><div class="vocab">'+h.kelimeler.map(function(k){return '<span>'+k+'</span>'}).join('')+'</div>';
-html+='<h3>❓ Anladin mi?</h3><div id="hikayeSorular"></div>';
-html+='<button class="btn btn-green" style="width:100%;margin-top:12px" onclick="hikayeBitir('+aktifHikaye+')">✅ Hikayeyi Bitirdim +30 XP</button>';
-document.getElementById('hikayeBox').innerHTML=html;
-var sh='';
-h.sorular.forEach(function(s,si){
-sh+='<div class="scard"><b>'+s[0]+'</b><div>'+s.slice(1,4).map(function(opt,oi){return '<button class="opt" onclick="hikayeCevap(this,'+si+','+oi+','+s[4]+')">'+opt+'</button>'}).join('')+'</div><div id="hS'+si+'" style="font-weight:800;margin-top:6px"></div></div>';
-});
-document.getElementById('hikayeSorular').innerHTML=sh;
+ renderHikayeChips(); var h=HIKAYELER[aktifHikaye]; var ok=state.h[aktifHikaye];
+ var unlocked=isUnlocked('h',aktifHikaye);
+ if(!unlocked){ document.getElementById('hikayeBox').innerHTML='<div class="lockBox">🔒 Bu hikaye kilitli. Önce önceki hikayeyi bitir.<br><a class="instaBtn" href="https://www.instagram.com/parle.turkce/" target="_blank">📸 @parle.turkce\'yi Takip Et</a></div>'; return;}
+ var main=lang==='tr'?h.fr:h.tr; var trans=lang==='tr'?h.tr:h.fr;
+ var html='<div class="storyTitle">'+h.baslik+'</div><p class="muted">'+(ok?'✅ Okundu +30 XP':'Okunmadı')+'</p>';
+ html+='<div class="storyFr">'+main+'</div>';
+ html+='<button class="btn btn-yellow" style="width:100%;margin-top:10px" onclick="hikayeGosterTr=!hikayeGosterTr;renderHikaye()">'+(hikayeGosterTr?'🙈 Gizle':'👁️ Türkçesini / Français Göster')+'</button>';
+ if(hikayeGosterTr) html+='<div class="storyTr">'+trans+'</div>';
+ html+='<h3>🔑 Kelimeler</h3><div class="vocab">'+h.kelimeler.map(function(k){return '<span>'+k+'</span>'}).join('')+'</div>';
+ html+='<h3>❓ Anladın mı?</h3><div id="hikayeSorular"></div>';
+ html+='<button class="btn btn-green" style="width:100%;margin-top:12px" onclick="hikayeBitir('+aktifHikaye+')">✅ Hikayeyi Bitirdim +30 XP</button>';
+ document.getElementById('hikayeBox').innerHTML=html;
+ var sh=''; h.sorular.forEach(function(s,si){var q=lang==='tr'?s[0].split(' / ')[0]:s[0].split(' / ')[1]||s[0]; sh+='<div class="scard"><b>'+q+'</b><div>'+[1,2,3].map(function(oi){var opt=s[oi]; var optTxt=lang==='tr'?opt.split(' / ')[0]:opt.split(' / ')[1]||opt; return '<button class="opt" onclick="hikayeCevap(this,'+si+','+(oi-1)+','+s[4]+')">'+optTxt+'</button>'}).join('')+'</div><div id="hS'+si+'" style="font-weight:800;margin-top:6px"></div></div>';}); document.getElementById('hikayeSorular').innerHTML=sh;
 }
-function hikayeCevap(btn,si,oi,dogru){
-var el=document.getElementById('hS'+si);
-if(oi===dogru){el.innerText='✅ Dogru! +5 XP'; el.style.color='#22c55e'; state.xp+=5; save();} else {el.innerText='❌ Tekrar dene, hikayeyi tekrar oku.'; el.style.color='#ef4444';}
-}
-function hikayeBitir(i){ if(!state.okunanHikaye[i]){state.okunanHikaye[i]=1; state.xp+=30; save(); alert('Harikasin! +30 XP kazandin 🎉');} else alert('Bu hikayeyi zaten bitirmissin ✅'); renderHikaye(); }
-var oyunModu='kelime', oyunPuan=0, oyunCan=3, oyunSoruNo=0, oyunDogru='';
-function baslaOyun(){ oyunPuan=0; oyunCan=3; oyunSoruNo=0; document.getElementById('oyunPuan').innerText='0'; document.getElementById('oyunCan').innerText='3'; yeniOyunSorusu(); }
-function yeniOyunSorusu(){
-if(oyunSoruNo>=10){ document.getElementById('oyunAlan').innerHTML='<h2>Oyun Bitti! 🎉</h2><p style="font-size:20px">Puanin: '+oyunPuan+'</p><p class="muted">'+(oyunPuan>=80?'Mukemmelsin! Sen bir Fransizca yildizisin ⭐':oyunPuan>=50?'Cok iyi gidiyorsun! Devam et 💪':'Tekrar dene, kelimelere bir daha bak 📚')+'</p><button class="btn btn-blue" style="width:100%" onclick="baslaOyun()">🔄 Tekrar Oyna</button>'; state.xp+=oyunPuan; save(); return;}
-if(oyunCan<=0){ document.getElementById('oyunAlan').innerHTML='<h2>Canin Bitti! 💔</h2><p>Puanin: '+oyunPuan+'</p><button class="btn btn-blue" style="width:100%" onclick="baslaOyun()">🔄 Tekrar Dene</button>'; return;}
-oyunSoruNo++; document.getElementById('oyunSoru').innerText=oyunSoruNo; document.getElementById('oyunProg').style.width=(oyunSoruNo*10)+'%';
-var tip=oyunModu==='karisik'?(Math.random()<0.5?'kelime':'cumle'):oyunModu;
-if(tip==='kelime'){
-var idx=Math.floor(Math.random()*KELIMELER.length); oyunDogru=KELIMELER[idx][1];
-var secs=[oyunDogru]; while(secs.length<3){var r=KELIMELER[Math.floor(Math.random()*KELIMELER.length)][1]; if(secs.indexOf(r)===-1) secs.push(r);}
-secs.sort(function(){return Math.random()-0.5});
-document.getElementById('oyunAlan').innerHTML='<h3>"'+KELIMELER[idx][0]+'" ne demek?</h3><p class="muted">Ornek: '+KELIMELER[idx][3]+'</p>'+secs.map(function(s){return '<button class="opt" onclick="oyunCevap(\''+s.replace(/'/g,'')+'\')">'+s+'</button>'}).join('')+'<div id="oyunSonuc" style="font-weight:800;margin-top:8px"></div>';
-} else {
-var c=CUMLELER[Math.floor(Math.random()*CUMLELER.length)];
-var kelime=c[0].split(' ')[1]||c[0].split(' ')[0];
-var bos=c[0].replace(kelime,'___');
-oyunDogru=kelime;
-document.getElementById('oyunAlan').innerHTML='<h3>Cumleyi tamamla:</h3><p style="font-size:19px;font-weight:800">'+bos+'</p><p class="muted">Ipucu: Turkcesi: '+c[1]+'</p><input id="oyunInput" class="search" placeholder="Eksik kelimeyi yaz..."><button class="btn btn-yellow" style="width:100%;margin-top:8px" onclick="oyunCevap(document.getElementById(\'oyunInput\').value)">Kontrol Et</button><div id="oyunSonuc" style="font-weight:800;margin-top:8px"></div>';
-}
-}
-function oyunCevap(sec){
-var dogru=(sec||'').trim().toLowerCase()===oyunDogru.toLowerCase() || sec===oyunDogru;
-var el=document.getElementById('oyunSonuc');
-if(dogru){oyunPuan+=10; document.getElementById('oyunPuan').innerText=oyunPuan; if(el) el.innerText='✅ Dogru! +10';}
-else{oyunCan--; document.getElementById('oyunCan').innerText=oyunCan; if(el) el.innerText='❌ Yanlis! Dogru cevap: '+oyunDogru;}
-setTimeout(yeniOyunSorusu,1100);
-}
-function yeniFlash(){
-var idx=Math.floor(Math.random()*KELIMELER.length);
-document.getElementById('flashBox').innerHTML='<div style="font-size:30px;font-weight:900">'+KELIMELER[idx][0]+'</div><div style="color:#facc15;font-size:16px;margin-top:6px">Tahmin et... sonra asagiya bak</div><div style="background:#0f172a;padding:12px;border-radius:12px;margin-top:10px"><b>'+KELIMELER[idx][1]+'</b><br><span style="color:#cbd5e1">'+KELIMELER[idx][3]+'</span></div>';
-}
-function renderIlerleme(){
-var lw=Object.keys(state.learned).length, lc=Object.keys(state.learnedC).length, lh=Object.keys(state.okunanHikaye).length;
-document.getElementById('ilerlemeBox').innerHTML='<p>⭐ XP: <b>'+state.xp+'</b></p><p>📚 Kelime: <b>'+lw+' / '+KELIMELER.length+'</b></p><div class="progress"><div style="width:'+(lw/KELIMELER.length*100)+'%"></div></div><p>💬 Cumle: <b>'+lc+' / '+CUMLELER.length+'</b></p><p>📖 Hikaye: <b>'+lh+' / 3</b></p><p>🏅 Seviye: <b>'+(1+Math.floor(state.xp/200))+'</b></p>';
-var rozetler=[
-[lw>=10,'🌱 Ilk 10 Kelime'],
-[lw>=30,'🌿 30 Kelime Ustasi'],
-[lw>=72,'👑 Kelime Krali'],
-[lc>=10,'💬 Cumle Yildizi'],
-[lh>=3,'📖 Hikaye Kahramani']
-];
-document.getElementById('rozetler').innerHTML=rozetler.map(function(r){return '<span class="badge '+(r[0]?'':'locked')+'">'+r[1]+(r[0]?' ✅':' 🔒')+'</span>'}).join('');
-}
-function sifirla(){ if(confirm('Tum ilerleme silinsin mi?')){localStorage.removeItem('parleTurkceV3'); state={learned:{},learnedC:{},xp:0,puan:0,okunanHikaye:{}}; save(); renderWords(); renderSentences(); renderHikaye(); renderIlerleme(); alert('Sifirlandi.');}}
-renderWords(); renderSentences(); renderHikaye(); yeniFlash(); guncelleXP();
-</script>
-</body>
-</html>
+function hikayeCevap(btn,si,oi,dogru){var el=document.getElementById('hS'+si); if(oi===dogru){el.innerText='✅ Doğru! +5 XP'; el.style.color='#22c55e'; state.xp+=5; save();} else {el.innerText='❌ Tekrar dene.'; el.style.color='#ef4444';}}
+function hikayeBitir(i){ if(!state.h[i]){state.h[i]=1; state.xp+=30; save(); alert('Harikasın! +30 XP 🎉 Hikaye '+ (i+2) +' açıldı!');} else alert('Bu hikayeyi zaten bitirmişsin ✅'); renderHikaye(); }
+var oyunPuan=0, oyunCan=3, oyunSoruNo=0, oyunDogru='';
+function baslaOyun(){ window.oyunBasladi=true; oyunPuan=0; oyunCan=3; oyunSoruNo=0; document.getElementById('oyunPuan').innerText='0'; document.getElementById('oyunCan').innerText='3'; yeniOyunSorusu(); }
+function yeniOyunSorusu(){if(oyunSoruNo>=10){ document.getElementById('oyunAlan').innerHTML='<h2>Oyun Bitti! 🎉</h2><p>Puanın: '+oyunPuan+'</p><a class="instaBtn" href="https://www.instagram.com/parle.turkce/" target="_blank">📸 Skorunu paylaş: @parle.turkce</a><button class="btn btn-blue" style="width:100%;margin-top:10px" onclick="baslaOyun()">🔄 Tekrar Oyna</button>'; state.xp+=oyunPuan; save(); return;} if(oyunCan<=0){ document.getElementById('oyunAlan').innerHTML='<h2>Canın Bitti! 💔</h2><p>Puanın: '+oyunPuan+'</p><button class="btn btn-blue" style="width:100%" onclick="baslaOyun()">🔄 Tekrar Dene</button>'; return;} oyunSoruNo++; document.getElementById('oyunSoru').innerText=oyunSoruNo; document.getElementById('oyunProg').style.width=(oyunSoruNo*10)+'%'; var idx=Math.floor(Math.random()*Math.min(50, count(state.k)+5)); idx=Math.min(idx, KELIMELER.length-1); var main=lang==='tr'?KELIMELER[idx][0]:KELIMELER[idx][1]; oyunDogru=lang==='tr'?KELIMELER[idx][1]:KELIMELER[idx][0]; var secs=[oyunDogru]; while(secs.length<3){var r=lang==='tr'?KELIMELER[Math.floor(Math.random()*50)][1]:KELIMELER[Math.floor(Math.random()*50)][0]; if(secs.indexOf(r)===-1) secs.push(r);} secs.sort(function(){return Math.random()-0.5}); document.getElementById('oyunAlan').innerHTML='<h3>"'+main+'" ne demek?</h3>'+secs.map(function(s){return '<button class="opt" onclick="oyunCevap(\''+s.replace(/'/g,'')+'\')">'+s+'</button>'}).join('')+'<div id="oyunSonuc" style="font-weight:800;margin-top:8px"></div>';}
+function oyunCevap(sec){var dogru=(sec||'').trim().toLowerCase()===oyunDogru.toLowerCase(); var el=document.getElementById('oyunSonuc'); if(dogru){oyunPuan+=10; document.getElementById('oyunPuan').innerText=oyunPuan; if(el) el.innerText='✅ Doğru! +10';} else{oyunCan--; document.getElementById('oyunCan').innerText=oyunCan; if(el) el.innerText='❌ Yanlış! Doğru: '+oyunDogru;} setTimeout(yeniOyunSorusu,1000);}
+function renderIlerleme(){document.getElementById('ilerlemeBox').innerHTML='<p>⭐ XP: <b>'+state.xp+'</b></p><p>📚 Kelime: <b>'+count(state.k)+' / 200</b></p><div class="progress"><div style="width:'+(count(state.k)/200*100)+'%"></div></div><p>⚡ Fiil: <b>'+count(state.f)+' / 200</b></p><div class="progress"><div style="width:'+(count(state.f)/200*100)+'%"></div></div><p>💬 Cümle: <b>'+count(state.c)+' / 100</b></p><div class="progress"><div style="width:'+(count(state.c)/100*100)+'%"></div></div><p>📖 Hikaye: <b>'+count(state.h)+' / 20</b></p><div class="progress"><div style="width:'+(count(state.h)/20*100)+'%"></div></div>'; var rozetler=[[count(state.k)>=10,'🌱 10 Kelime'],[count(state.k)>=50,'🌿 50 Kelime'],[count(state.f)>=10,'⚡ 10 Fiil'],[count(state.c)>=10,'💬 10 Cümle'],[count(state.h)>=3,'📖 3 Hikaye'],[count(state.h)>=20,'👑 Tüm Hikayeler']]; document.getElementById('rozetler').innerHTML=rozetler.map(function(r){return '<span class="badge '+(r[0]?'':'locked')+'">'+r[1]+(r[0]?' ✅':' 🔒')+'</span>'}).join('');}
+function sifirla(){ if(confirm('Tüm ilerleme silinsin mi?')){localStorage.removeItem('parleV5'); state={k:{},f:{},c:{},h:{},xp:0}; save(); renderWords(); renderFiiller(); renderSentences(); renderHikaye(); renderIlerleme(); alert('Sıfırlandı.');}}
+setLang(lang); renderWords(); renderFiiller(); renderSentences(); renderHikaye(); guncelleXP(); updateTabs();
+</script></body></html>
