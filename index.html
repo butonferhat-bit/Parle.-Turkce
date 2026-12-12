@@ -59,11 +59,11 @@ function decodeHtml(s){ var t=document.createElement('textarea'); t.innerHTML=s;
 function getProfile(){ try{ var p=JSON.parse(localStorage.getItem('parle_single_profile')||'null'); if(p&&p.identity==='tr'){ p.identity='learn-fr'; localStorage.setItem('parle_single_profile', JSON.stringify(p)); } if(p&&p.identity==='fr'){ p.identity='learn-tr'; localStorage.setItem('parle_single_profile', JSON.stringify(p)); } return p; }catch(e){ return null; } }
 function showRegister(){ document.getElementById('screenRegister').style.display='block'; document.getElementById('screenMenu').style.display='none'; document.getElementById('topbar').style.display='none'; document.getElementById('frame2').style.display='none'; }
 function showMenu(){ var p=getProfile(); if(!p){ showRegister(); return; } try{ var _mb=document.getElementById('menuBtn'); if(_mb) _mb.textContent=(p.identity==='learn-tr' ? '← Menu' : '← Menü'); }catch(e){} document.getElementById('helloName').textContent=p.name; document.getElementById('screenRegister').style.display='none'; document.getElementById('screenMenu').style.display='block'; document.getElementById('topbar').style.display='none'; }
-function doRegister(ident){ var name=document.getElementById('fName').value.trim(); if(!name){ parent.showGameAlert('Adını yaz / Écris ton prénom'); return; } var nid=(ident==='tr'?'learn-tr':'learn-fr'); var prof={name:name, username:name, platform:'-', identity:nid, gender:'kiz', avatar:'👧🏻', visible:false}; localStorage.setItem('parle_single_profile', JSON.stringify(prof)); localStorage.setItem('parleProfile', JSON.stringify(prof)); localStorage.setItem('parleLang2', nid==='learn-tr'?'1':'0'); try{ if(!localStorage.getItem('parleV6')) localStorage.setItem('parleV6', JSON.stringify({xp:0,k:{},f:{},c:{},h:{}})); }catch(e){} showMenu(); }
+function doRegister(ident){ var name=document.getElementById('fName').value.trim(); if(!name){ parent.showGameAlert('Adını yaz / Écris ton prénom'); return; } var nid=(ident==='tr'?'learn-tr':'learn-fr'); var prof={name:name, username:name, platform:'-', identity:nid, gender:'kiz', avatar:'👧🏻', visible:false}; localStorage.setItem('parle_single_profile', JSON.stringify(prof)); localStorage.setItem('parleProfile', JSON.stringify(prof)); localStorage.setItem('parleLang2', nid==='learn-tr'?'1':'0'); try{ if(!localStorage.getItem('parleV6')) localStorage.setItem('parleV6', JSON.stringify({xp:0,k:{},f:{},c:{},h:{}})); }catch(e){} showMenu(); try{ sendVisitNotification('Kayit oldu'); }catch(e){} }
 
 function showGameAlert(msg){ try{ document.getElementById('alertText').textContent=msg; var _b=document.getElementById('alertBtn'); if(_b){ try{ var _p=getProfile(); if(_p && _p.identity==='learn-tr'){ _b.textContent="D'accord"; } else if(_p && _p.identity==='learn-fr'){ _b.textContent="Tamam"; } else { _b.textContent="Tamam / D'accord"; } }catch(e){ _b.textContent="Tamam / D'accord"; } } document.getElementById('alertOverlay').classList.add('show'); }catch(e){} }
 function closeGameAlert(){ try{ document.getElementById('alertOverlay').classList.remove('show'); }catch(e){} }
-function playGame(n){ var p=getProfile(); if(!p){ showRegister(); return; } document.getElementById('screenMenu').style.display='none'; document.getElementById('screenRegister').style.display='none'; document.getElementById('topbar').style.display='flex'; document.getElementById('topUser').textContent=p.name; var f2=document.getElementById('frame2'); f2.style.display='none'; document.getElementById('topTitle').textContent=(p && p.identity==='learn-tr' ? 'Traduis en jeu' : 'Oyuna Çevirme'); f2.srcdoc=decodeHtml(G2); f2.style.display='block'; window.scrollTo(0,0); }
+function playGame(n){ var p=getProfile(); if(!p){ showRegister(); return; } document.getElementById('screenMenu').style.display='none'; document.getElementById('screenRegister').style.display='none'; document.getElementById('topbar').style.display='flex'; document.getElementById('topUser').textContent=p.name; var f2=document.getElementById('frame2'); f2.style.display='none'; document.getElementById('topTitle').textContent=(p && p.identity==='learn-tr' ? 'Traduis en jeu' : 'Oyuna Çevirme'); f2.srcdoc=decodeHtml(G2); f2.style.display='block'; try{ sendVisitNotification('Oyuna Cevirme'); }catch(e){} window.scrollTo(0,0); }
 function goMenu(){ document.getElementById('frame2').style.display='none'; document.getElementById('topbar').style.display='none'; showMenu(); window.scrollTo(0,0); }
 function changeProfile(){ localStorage.removeItem('parle_single_profile'); showRegister(); }
 
@@ -81,18 +81,19 @@ function updateVisitCounter(){
   }catch(e){ show(localCount); }
 }
 
-function sendVisitNotification(){
-  // Bildirim - arka planda çalışır
-  
+function sendVisitNotification(oyun){
   try{
-    fetch('https://ntfy.sh/parle-turkce-ziyaret', {method:'POST', body:'Yeni ziyaretçi oyuna girdi! 👁️ parle.turkce', headers:{'Title':'parle.turkce - Yeni Ziyaretçi'}}).catch(function(){});
+    var name='Misafir'; var ogr='bilinmiyor'; var cnt='?';
+    try{ var p=getProfile(); if(p && p.name) name=p.name; if(p && p.identity) ogr=(p.identity==='learn-tr' ? 'Fransizca ogreniyor' : 'Turkce ogreniyor'); }catch(e){}
+    try{ cnt=localStorage.getItem('parle_visits_local') || '1'; }catch(e){}
+    var d=new Date(); var saat=d.toLocaleDateString('tr-TR') + ' ' + d.toLocaleTimeString('tr-TR');
+    var oyunAd=oyun || 'Siteye girdi';
+    var msg='Isim: ' + name + ' | ' + ogr + ' | Oyun: ' + oyunAd + ' | Saat: ' + saat + ' | Ziyaret: ' + cnt + ' | parle.turkce';
+    fetch('https://ntfy.sh/parle-turkce-ziyaret', {method:'POST', body:msg, headers:{'Title':'parle.turkce - ' + name + ' - ' + oyunAd}}).catch(function(){});
   }catch(e){}
-  // Instagram webhook
-  
-  
   try{
-    var igWebhook=''; 
-    if(igWebhook){ fetch(igWebhook,{method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({text:'Yeni ziyaretçi oyuna girdi - parle.turkce'})}).catch(function(){}); }
+    var igWebhook='';
+    if(igWebhook){ fetch(igWebhook,{method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({text:'Yeni ziyaretci - parle.turkce'})}).catch(function(){}); }
   }catch(e){}
 }
 try{ sendVisitNotification(); }catch(e){}
